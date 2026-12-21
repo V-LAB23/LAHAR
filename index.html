@@ -299,6 +299,43 @@ dialog .enrollment{gap:12px;min-width:0}.enrollment input,.enrollment select,.en
 @keyframes backgroundSlideStudent{from{background-position:58% center}to{background-position:50% center}}
 @keyframes backgroundSlideAdmin{from{background-position:50% center}to{background-position:58% center}}
 @media(prefers-reduced-motion:reduce){.studentLogin .loginGate,.adminLogin .loginGate{animation:none}}
+</style><style>/* Original island scene and animations retained. Additional dock items only. */
+.v2Shortcut .tile{position:relative}
+.v2Badge,.v2Count{position:absolute;z-index:4;right:-6px;top:-7px;min-width:20px;height:20px;border:2px solid #ffe7c7;border-radius:30px;background:#d54141;color:white;font:900 11px/16px Outfit,sans-serif;text-align:center;padding:0 3px;text-shadow:none;-webkit-text-stroke:0;box-shadow:0 2px 5px #0006}
+.v2Badge[hidden]{display:none!important}.v2Count{position:static;display:inline-block;margin-top:4px}
+.handcard .foil{position:relative}.handcard .v2Badge{right:0;top:0}
+.v2Privacy{display:flex;gap:9px;align-items:flex-start;background:#342b4a;border:1px solid #665176;border-radius:12px;padding:12px;font:500 13px/1.45 DM,sans-serif;color:#ffe4b6}
+.v2Privacy .lucide{flex:0 0 18px;color:#ffca61}
+.v2Initial{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(150deg,#7f5d9d,#42345c);border:1px solid #b99ac9;color:#fff0cd;font:800 17px Outfit,sans-serif}
+.v2Initial.v2Done{background:#276f5d;color:#d1ffdf}.v2Person{align-items:center!important;text-align:left}.v2Person .grow{min-width:0}.v2Person small{display:block;white-space:normal;line-height:1.35;color:#d4cedc}
+.v2Ellipsis{overflow:hidden;white-space:nowrap!important;text-overflow:ellipsis;max-width:100%}
+.v2Dialog{width:min(94vw,600px)!important;max-width:600px!important}
+.v2ChatDialog article{gap:10px!important;overflow:hidden}
+.v2ChatLayout{display:flex;flex-direction:column;gap:9px;min-height:0}
+.v2Thread{display:flex;flex-direction:column;gap:10px;padding:10px 3px;overflow:auto;height:min(46dvh,420px);overscroll-behavior:contain;scrollbar-width:thin;background:#1d192c;border-radius:12px;border:1px solid #4b4162}
+.v2Bubble{display:flex;flex-direction:column;align-self:flex-start;gap:6px;max-width:86%;min-width:75px;padding:10px 12px;border-radius:14px 14px 14px 4px;background:#3a3555;box-shadow:0 2px 5px #0003;border:1px solid #5c5176;font:500 14px/1.4 DM,sans-serif}
+.v2Bubble.mine{align-self:flex-end;background:#51412d;border-color:#8d7444;border-radius:14px 14px 4px 14px}
+.v2Bubble small{font:500 10px/1.4 DM,sans-serif;color:#e0d5cf;align-self:flex-end}
+.v2MessageText{white-space:pre-wrap;overflow-wrap:anywhere}
+.v2Empty{margin:auto;text-align:center;color:#b9a9ca;padding:15px}
+.v2Quick{display:flex;gap:6px;flex-wrap:wrap}.v2Quick button{font-size:12px;padding:6px 10px;min-height:30px}
+.v2Composer{display:flex;gap:8px;align-items:stretch}.v2Composer textarea{flex:1;min-width:0;resize:vertical;min-height:44px;max-height:110px}
+.v2Composer button{min-width:58px;align-self:stretch}
+.v2AssignList{max-height:175px;overflow:auto;display:flex;flex-direction:column;gap:5px;background:#1e1b30;border-radius:10px;padding:7px}
+.v2Check{display:flex!important;align-items:center;gap:10px;padding:8px;background:#37334e;border-radius:8px}
+.v2Check input{width:19px!important;height:19px!important;flex:none;accent-color:#ffbd42}
+.v2Check small{display:block;font-weight:400}
+@media(max-width:940px),(max-aspect-ratio:11/10){
+ #root.v2SixNav .rail{gap:clamp(5px,2.2vw,12px);bottom:23%}
+ #root.v2SixNav .rail.west{left:2%}#root.v2SixNav .rail.east{right:2%}
+ .v2SixNav .shortcut{width:clamp(43px,13vw,65px);min-width:0;padding:0}
+ .v2SixNav .shortcut .tile{width:clamp(38px,10vw,55px);height:clamp(38px,10vw,55px)}
+ .v2SixNav .shortcut strong{font-size:clamp(11px,3.1vw,15px)}
+ .v2ChatDialog{max-height:94dvh!important}
+ .v2ChatDialog .v2Thread{height:min(47dvh,390px)}
+}
+@media(max-height:650px) and (max-width:600px){.v2ChatDialog .v2Thread{height:35dvh}}
+.v2MessageText a{color:#ffd17a;text-decoration:underline;font-weight:700}
 </style></head><body><div id=root></div><dialog id=pop></dialog><div id=tip></div>
 <script>const config={url:"https://jfizxraqvzkoxbegizat.supabase.co",key:"sb_publishable_iX5o9Ir-4qBdjH_6sfVmpQ_fZsEmC1S"}
 
@@ -1283,6 +1320,326 @@ function startShow(){
  schedulePose(1400+Math.random()*2400)
 }
 for(let i=6;i<15;i++)new Image().src=art['hero'+i]
+// LAHAR V2 UI extension; keeps the stable V1.2 visual renderer and RPCs.
+let v2Actor=null,v2Channel=null,v2Timer=null,v2Working=false,v2Unread=0,v2TaskCount=0,v2Chat=null,v2Epoch=0,v2ThreadKey='',v2Older=[],v2Directory=[],v2StaffRows=[],v2AuditRows=[],v2InboxRows=[],v2TasksRows=[],v2AssignChoice=new Set(),v2HomeLoading=false
+const v2BaseRender=render,v2BaseLogin=loginScreen,v2BaseLeave=leaveAccount,v2BaseAccount=account,v2BaseEditLog=editLog
+const v2RPC=async(op,data={})=>{const r=await client.rpc('lahar_v2',{op,data});if(r.error)throw Error(r.error.message);return r.data}
+const v2date=s=>new Date(s).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',dateStyle:'short',timeStyle:'short'})+' WIB'
+const v2self=()=>v2Actor?.role==='staff'
+function v2safeButtonName(x){return esc(x)}
+async function v2Edge(action,data={},publicRequest=false){
+ const headers={'apikey':config.key,'Content-Type':'application/json'}
+ if(!publicRequest){const {data:{session}}=await client.auth.getSession();if(!session)throw Error('Sesi berakhir. Masuk kembali.');headers.Authorization='Bearer '+session.access_token}
+ const response=await fetch(config.url+'/functions/v1/lahar-v2',{method:'POST',headers,body:JSON.stringify({action,...data})})
+ const result=await response.json().catch(()=>({}))
+ if(!response.ok||!result.ok)throw Error(result.error||'Fungsi komunikasi belum siap. Hubungi admin.')
+ return result
+}
+loginScreen=function(msg=''){
+ v2BaseLogin(msg)
+ if(loginAdmin)return
+ const h=root.querySelector('.loginCard h2');if(h)h.textContent='Login mahasiswa / pegawai'
+ const f=$('loginForm')
+ if(f){const note=f.querySelector('.loginHelp');if(note)note.textContent='Gunakan akun LAHAR yang telah disetujui admin. Kata sandi dapat disimpan melalui pengelola kata sandi browser.'
+ const b=document.createElement('button');b.type='button';b.className='loginInstall';b.onclick=v2StaffRegister;b.innerHTML=icon('user-round-plus')+' Daftar sebagai pegawai';f.append(b);init()}
+}
+async function v2GetIdentity(){
+ // A legacy student may be linked to auth.uid() by V1's list operation.
+ try {
+  const r=await rpc('list')
+  people=r.rows;admin=r.admin;idx=0;page=0;live=true
+  await refreshCatalog()
+  try{v2Actor=await v2RPC('identity')}catch{v2Actor=null} // archived student or V2 not installed: preserve V1 login
+  return r.admin?'admin':'student'
+ }catch(oldError){
+  const who=await v2RPC('identity').catch(()=>null)
+  if(who?.role!=='staff')throw oldError
+  v2Actor=who;admin=false;people=[{name:who.name,unit:who.unit,att:{},logs:[],changes:[],start:today(),end:today(),photo:''}];idx=0;page=0;live=true
+  return 'staff'
+ }
+}
+async function v2EnterReady(){
+ render()
+ if(v2Actor){
+  await v2Start()
+  if(new URLSearchParams(location.search).has('chat')){try{history.replaceState(null,'',appBase)}catch{};await v2OpenInbox()}
+ }
+}
+enter=async function(){
+ try{await v2GetIdentity();await v2EnterReady()}
+ catch(e){await leaveAccount(e.message)}
+}
+signV12=async function(e){
+ e.preventDefault();const f=e.target;if(busy)return;busy=true
+ $('note').textContent='Mohon tunggu…';f.querySelector('[type=submit]').disabled=true
+ const expected=loginAdmin,key=rememberedKey(),remember=f.elements.remember.checked,credentials={email:f.elements.email.value.trim(),password:f.elements.pass.value}
+ try{
+  const {data,error}=await client.auth.signInWithPassword(credentials)
+  if(error||!data.session)throw Error(error?.message?.toLowerCase().includes('not confirmed')?'Akun belum disetujui admin.':'Periksa email, kata sandi, atau status pendaftaran.')
+  const role=await v2GetIdentity()
+  if((role==='admin')!==expected){await leaveAccount(expected?'Akun ini bukan admin. Pilih login mahasiswa/pegawai.':'Akun ini admin. Pilih Login sebagai Admin.');return}
+  storageSet(key,remember?credentials.email:'')
+  if(remember&&typeof PasswordCredential!=='undefined'&&navigator.credentials?.store){try{navigator.credentials.store(new PasswordCredential({id:credentials.email,password:credentials.password,name:credentials.email})).catch(()=>{})}catch{}}
+  await v2EnterReady()
+ }catch(err){if($('note'))$('note').textContent=err.message;try{await client.auth.signOut({scope:'local'})}catch{};v2Actor=null}
+ finally{busy=false;if(f.isConnected)f.querySelector('[type=submit]').disabled=false}
+}
+async function v2Stop(){
+ ++v2Epoch;clearInterval(v2Timer);v2Timer=null
+ if(v2Channel){try{await client.removeChannel(v2Channel)}catch{};v2Channel=null}
+ v2Actor=null;v2Chat=null;v2Older=[];v2TasksRows=[];v2Directory=[];v2InboxRows=[];v2AuditRows=[];v2StaffRows=[];v2Unread=0;v2TaskCount=0;v2ThreadKey='';v2HomeLoading=false;v2Working=false
+}
+leaveAccount=async function(msg=''){
+ // Checkout retains an explicitly enabled personal-device notification subscription.
+ // A voluntary logout disables it; a user can turn it off at any time.
+ if(!msg.startsWith('Absen pulang')&&v2Actor)await v2DisablePush(false).catch(()=>{})
+ await v2Stop();await v2BaseLeave(msg)
+}
+async function v2Start(){
+ const epoch=++v2Epoch
+ clearInterval(v2Timer)
+ if(v2Channel)try{await client.removeChannel(v2Channel)}catch{}
+ if(!v2Actor)return
+ // Never accidentally leave subscriptions associated with another account on a shared device.
+ const owner=storageGet('lahar-v2-push-owner')
+ if(owner&&owner!==v2Actor.id){await v2DisablePush(false).catch(()=>{});storageSet('lahar-v2-push-owner','')}
+ if(epoch!==v2Epoch||!v2Actor)return
+ try{v2Channel=client.channel('lahar-v2-'+v2Actor.id).on('postgres_changes',{event:'*',schema:'public',table:'lahar_v2_events',filter:'uid=eq.'+v2Actor.id},()=>{if(epoch===v2Epoch)void v2Refresh()}).subscribe()}catch{}
+ v2Timer=setInterval(()=>{if(!document.hidden&&epoch===v2Epoch)void v2Refresh()},15000)
+ await v2Refresh()
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&v2Actor)void v2Refresh()})
+function v2Badge(){
+ for(const [id,n] of [['v2ChatBadge',v2Unread],['v2TaskBadge',v2TaskCount]]){const el=$(id);if(el){el.textContent=n>99?'99+':n;el.hidden=!n}}
+}
+async function v2Refresh(){
+ if(!v2Actor||v2HomeLoading)return
+ const epoch=v2Epoch;v2HomeLoading=true
+ try{
+  const h=await v2RPC('home');if(epoch!==v2Epoch)return
+  v2Unread=Number(h.unread||0);v2TaskCount=Number(h.tasks||0);v2Badge()
+  if(v2Actor.role==='student'&&!busy&&!v2Working&&h.row_version!=null&&me().version!==h.row_version){
+   const r=await rpc('list');if(epoch!==v2Epoch)return
+   people=r.rows;idx=0;if(!pop.open)render()
+  }
+  if(v2Chat&&$('v2Thread'))await v2LoadThread(false)
+  else if($('v2InboxList'))await v2FillInbox()
+  else if($('v2TaskList'))await v2FillTasks()
+ }catch{/* Existing V1 remains available; individual V2 requests show errors. */}
+ finally{if(epoch===v2Epoch)v2HomeLoading=false}
+}
+function v2IconTile(n,label,fn,id){return '<button type=button class="shortcut v2Shortcut" onclick="'+fn+'"><span class=tile>'+icon(n)+'<b class=v2Badge id="'+id+'" hidden></b></span><strong>'+label+'</strong></button>'}
+render=function(){
+ v2BaseRender()
+ root.classList.remove('v2SixNav')
+ if(!v2Actor)return
+ const west=root.querySelector('.rail.west'),east=root.querySelector('.rail.east')
+ if(v2self()){
+  root.querySelector('.hUser').innerHTML='<span class=shield>'+icon('briefcase-business')+'</span><span class=hName>'+esc(v2Actor.name.split(' ')[0])+'</span>'
+  root.querySelector('.hDays').outerHTML='<button class=hDays onclick="v2StaffProfile()"><span>Pegawai</span><div class=gauge><i style="width:100%"></i></div></button>'
+  root.querySelector('.hDone').outerHTML='<button class=hDone onclick="v2Tasks()"><span>Tugas</span></button>'
+  root.querySelector('.hStats').outerHTML='<button class=hStats onclick="v2OpenInbox()">'+icon('messages-square')+'<small>Komunikasi</small></button>'
+  root.querySelector('.statusTag').innerHTML=icon('briefcase-business')+esc(v2Actor.unit)
+  root.querySelector('.hand').innerHTML=hand(icon('messages-square')+'<b id=v2ChatBadge class=v2Badge hidden></b>','Chat','v2OpenInbox()')+hand(icon('clipboard-plus'),'Beri tugas','v2Assign()','gold')+hand(icon('clipboard-list')+'<b id=v2TaskBadge class=v2Badge hidden></b>','Tugas','v2Tasks()')
+  west.innerHTML=v2IconTile('user-round','Profil','v2StaffProfile()','v2StaffBadge')
+  east.innerHTML=v2IconTile('bell','Notifikasi','v2PushPanel()','v2StaffNotifyBadge')
+ }else{
+  west.insertAdjacentHTML('beforeend',v2IconTile('clipboard-list','Tugas','v2Tasks()','v2TaskBadge'))
+  east.insertAdjacentHTML('beforeend',v2IconTile('messages-square','Chat','v2OpenInbox()','v2ChatBadge'))
+  root.classList.add('v2SixNav')
+ }
+ v2Badge();init()
+}
+account=function(){
+ if(v2self())return v2StaffProfile()
+ v2BaseAccount()
+ if(v2Actor&&pop.querySelector('article')){
+  pop.querySelector('article').insertAdjacentHTML('beforeend',btn(icon('bell')+' Notifikasi chat & tugas','v2PushPanel()','soft')+(admin?btn(icon('users-round')+' Akun pegawai','v2ManageStaff()','primary'):''))
+  init()
+ }
+}
+function v2StaffProfile(){
+ modal('Profil pegawai','<div class=stack><div class="panel stack"><h3>'+esc(v2Actor.name)+'</h3><p>'+esc(v2Actor.unit)+'</p><small>Akun pegawai · akses komunikasi dan penugasan</small></div>'+btn('Notifikasi HP','v2PushPanel()','primary')+btn('Ganti kata sandi','passForm()','soft')+btn('Pasang LAHAR','installLahar()','soft')+btn('Keluar akun','leaveAccount()','soft')+'</div>')
+}
+function v2StaffRegister(){
+ document.body.className='islandMode studentLogin'
+ root.innerHTML='<main class="gate registrationGate"><form class="stack signin registrationForm" onsubmit="v2SubmitStaff(event)"><img src="'+art.hero1+'" alt="Maskot LAHAR"><h1>LAHAR</h1><h2>Pendaftaran pegawai</h2><p class=loginSubtitle>Biro Perekonomian</p>'+field('Nama lengkap sesuai daftar pegawai','name','','text','required maxlength=150 autocomplete=name')+select('Bagian','unit',units,units[0])+field('Email','email','','email','required autocomplete=username maxlength=254')+field('Kata sandi','password','','password','required minlength=12 maxlength=72 autocomplete=new-password')+'<small>Admin akan memeriksa identitas dan mengaktifkan akun. Percakapan kerja dapat dibaca oleh admin LAHAR.</small><label class=checkLine><input type=checkbox required> Saya memahami dan menyetujui penggunaan data ini untuk kegiatan kerja.</label><small role=alert id=formError></small><button class=primary type=submit>Kirim pendaftaran</button><button type=button class=loginInstall onclick="loginScreen()">Kembali ke login</button></form></main>';init()
+}
+async function v2SubmitStaff(e){
+ e.preventDefault();if(busy)return;busy=true;const f=e.target,b=f.querySelector('[type=submit]');b.disabled=true
+ try{await v2Edge('register_staff',Object.fromEntries(new FormData(f)),true);loginScreen('Pendaftaran pegawai berhasil. Tunggu admin memeriksa identitas dan mengaktifkan akun.')}
+ catch(err){$('formError').textContent=err.message}finally{busy=false;b.disabled=false}
+}
+async function v2Do(fn){
+ if(v2Working)return
+ v2Working=true
+ try{await fn()}catch(e){toast(e.message||'Permintaan gagal.');const er=$('v2Error');if(er)er.textContent=e.message}
+ finally{v2Working=false}
+}
+function v2ManageStaff(){v2Do(async()=>{
+ v2StaffRows=await v2RPC('staff_list')
+ modal('Akun pegawai','<div class=stack><small>Pegawai mendaftar dari halaman login menggunakan nama yang sama dengan daftar pegawai. Periksa identitas sebelum aktivasi.</small>'+v2StaffRows.map((r,i)=>'<div class="panel stack"><h3>'+esc(r.name)+'</h3><small>'+esc(r.email)+' · '+esc(r.unit)+'</small><span>'+esc(r.status==='approved'?(r.enabled?'Disetujui':'Nonaktif'):r.status==='pending'?'Menunggu persetujuan':r.status==='creating'?'Sedang diproses':'Ditolak')+'</span>'+(r.status==='pending'?btn('Setujui akun','v2ApproveStaff('+i+')','primary')+btn('Tolak','v2StaffAction('+i+',\'staff_reject\')','soft'):r.status==='approved'?btn(r.enabled?'Nonaktifkan':'Aktifkan','v2StaffAction('+i+',\'staff_toggle\')','soft')+btn('Ulangi aktivasi login','v2ApproveStaff('+i+')','soft'):'')+'</div>').join('')+(v2StaffRows.length?'':'<p class=dim>Belum ada pendaftaran pegawai.</p>')+'</div>')
+})}
+function v2ApproveStaff(i){if(!confirm('Sudah memeriksa identitas dan email pegawai ini?'))return;v2Do(async()=>{await v2Edge('staff_approve',{id:v2StaffRows[i].id});toast('Akun pegawai diaktifkan');setTimeout(v2ManageStaff,0)})}
+function v2StaffAction(i,op){if(!confirm('Ubah status akun ini?'))return;v2Do(async()=>{await v2RPC(op,{id:v2StaffRows[i].id});setTimeout(v2ManageStaff,0)})}
+async function v2OpenInbox(){
+ v2Chat=null
+ modal('Chat LAHAR','<div class=stack><div class="v2Privacy">'+icon('shield-check')+' Percakapan hanya dapat dibaca peserta dan admin LAHAR.</div><div class=row>'+btn(icon('message-square-plus')+' Pesan baru','v2NewChat()','primary')+(v2Actor.role==='admin'?btn('Pantau chat','v2Audit()','soft'):'')+'</div><div id=v2InboxList class=stack>Memuat…</div><small id=v2Error role=alert></small></div>')
+ pop.classList.add('v2Dialog')
+ try{await v2FillInbox()}catch(e){$('v2InboxList').textContent=e.message}
+}
+async function v2FillInbox(){
+ const r=await v2RPC('inbox'),el=$('v2InboxList');if(!el)return
+ v2InboxRows=r
+ el.innerHTML=r.map((p,i)=>btn('<span class=v2Initial>'+esc(p.name.slice(0,1).toUpperCase())+'</span><div class=grow><b>'+esc(p.name)+'</b><small class=v2Ellipsis>'+esc(p.body)+'</small></div><div><small>'+esc(v2date(p.time))+'</small>'+(p.unread?'<b class=v2Count>'+p.unread+'</b>':'')+'</div>','v2InboxThread('+i+')','entry v2Person')).join('')||'<p class=dim>Belum ada percakapan.</p>';init()
+}
+function v2InboxThread(i){const p=v2InboxRows[i];if(p)v2OpenThread(p.peer,p.name)}
+function v2NewChat(){v2Do(async()=>{
+ v2Directory=await v2RPC('directory')
+ modal('Pesan baru','<div class=stack><input type=search placeholder="Cari nama mahasiswa atau pegawai" id=v2Find oninput="v2PeopleFilter()"><div id=v2People class=stack></div>'+btn('Kembali','v2OpenInbox()','soft')+'</div>')
+ v2PeopleFilter()
+})}
+function v2PeopleFilter(){
+ const q=$('v2Find').value.trim().toLowerCase();$('v2People').innerHTML=v2Directory.map((p,i)=>(p.name+' '+p.unit).toLowerCase().includes(q)?btn('<span class=v2Initial>'+esc(p.name.slice(0,1).toUpperCase())+'</span><div class=grow><b>'+esc(p.name)+'</b><small>'+esc(p.role==='staff'?'Pegawai':p.role==='admin'?'Admin':'Mahasiswa')+' · '+esc(p.unit)+'</small></div>'+icon('chevron-right'),'v2DirectoryThread('+i+')','entry v2Person'):'').join('')||'<p class=dim>Tidak ada nama yang cocok.</p>';init()
+}
+function v2DirectoryThread(i){const p=v2Directory[i];if(p)v2OpenThread(p.id,p.name)}
+function v2Audit(){v2Do(async()=>{
+ v2AuditRows=await v2RPC('audit_list')
+ modal('Pantau percakapan','<div class=stack><small>Pembukaan percakapan untuk pengawasan dicatat dalam audit. Admin tidak dapat menyamar sebagai peserta.</small>'+v2AuditRows.map((p,i)=>btn('<div class=grow><b>'+esc(p.name)+'</b><small>'+esc(v2date(p.time))+'</small></div>'+icon('chevron-right'),'v2AuditThread('+i+')','entry')).join('')+(v2AuditRows.length?'':'<p>Belum ada percakapan.</p>')+btn('Kembali','v2OpenInbox()','soft')+'</div>')
+})}
+function v2AuditThread(i){const p=v2AuditRows[i];if(p)v2OpenThread(p.b,p.name,p.a)}
+function v2OpenThread(peer,name,auditA=null){
+ v2Chat={peer,name,auditA};v2Older=[];v2ThreadKey=''
+ modal(esc(name),'<div class="v2ChatLayout"><div class="bar">'+btn(icon('arrow-left')+' Kembali',auditA?'v2Audit()':'v2OpenInbox()','soft')+'<small>'+esc(auditA?'Mode pengawasan · baca saja':'Chat kerja privat')+'</small></div><div id=v2Thread class=v2Thread aria-live=polite>Memuat…</div>'+(auditA?'':'<div class=v2Quick>'+btn(icon('map-pin')+' Sedang di mana?','v2LocationAsk()','soft')+btn(icon('map-pinned')+' Bagikan lokasi','v2ShareLocation()','soft')+(v2Actor.role!=='student'?btn(icon('clipboard-plus')+' Beri tugas','v2AssignPeer()','soft'):'')+'</div><form class=v2Composer onsubmit="v2Send(event)"><textarea name=body id=v2Message required maxlength=3000 rows=2 placeholder="Tulis pesan…"></textarea><button aria-label="Kirim pesan" class=primary>'+icon('send')+'</button></form>')+'<small id=v2Error role=alert></small></div>')
+ pop.classList.add('v2Dialog','v2ChatDialog')
+ void v2LoadThread(true).catch(e=>{if($('v2Error'))$('v2Error').textContent=e.message})
+}
+async function v2LoadThread(force){
+ const ctx=v2Chat,el=$('v2Thread');if(!ctx||!el)return
+ const data={peer:ctx.peer,...(ctx.auditA?{audit_a:ctx.auditA}:{})}
+ const rows=await v2RPC('thread',data)
+ if(v2Chat!==ctx||$('v2Thread')!==el)return
+ const all=[...new Map([...v2Older,...rows].map(m=>[m.id,m])).values()].sort((a,b)=>a.created_at.localeCompare(b.created_at)||a.id.localeCompare(b.id))
+ const key=JSON.stringify(all.map(m=>[m.id,m.read_at]))
+ if(!force&&key===v2ThreadKey)return
+ v2ThreadKey=key
+ const atBottom=el.scrollHeight-el.scrollTop-el.clientHeight<90
+ const oldHeight=el.scrollHeight,oldTop=el.scrollTop
+ el.innerHTML=(all.length>=100?btn('Pesan lebih lama','v2Earlier()','soft'):'')+all.map(m=>{
+  const mine=m.sender===v2Actor.id,task=m.task_id&&/^[\da-f-]{36}$/i.test(m.task_id)
+  return '<div class="v2Bubble '+(mine?'mine':'theirs')+'">'+(ctx.auditA?'<b>'+esc(m.sender_name)+'</b>':'')+'<div class=v2MessageText>'+v2MessageBody(m.body)+'</div>'+(task?btn(icon('clipboard-list')+' Lihat tugas','v2TaskDetailId(\''+m.task_id+'\')','soft'):'')+'<small>'+esc(v2date(m.created_at))+(mine?' · '+(m.read_at?'Dibaca':'Terkirim'):'')+'</small></div>'
+ }).join('')+(all.length?'':'<div class=v2Empty>Mulai percakapan dengan '+esc(ctx.name)+'.</div>')
+ if(force||atBottom)el.scrollTop=el.scrollHeight;else el.scrollTop=oldTop+Math.max(0,el.scrollHeight-oldHeight)
+ init()
+}
+function v2Earlier(){v2Do(async()=>{
+ const ctx=v2Chat;if(!ctx)return
+ const rows=await v2RPC('thread',{peer:ctx.peer,...(ctx.auditA?{audit_a:ctx.auditA}:{}),...(v2Older.length?{before:v2Older[0].created_at}:{})})
+ if(v2Chat!==ctx)return
+ if(!v2Older.length){v2Older=rows;const past=await v2RPC('thread',{peer:ctx.peer,...(ctx.auditA?{audit_a:ctx.auditA}:{}),before:rows[0].created_at});v2Older=[...past,...rows]}
+ else v2Older=[...rows,...v2Older]
+ await v2LoadThread(false)
+})}
+function v2Send(e){
+ e.preventDefault();const f=e.target,ctx=v2Chat,body=f.elements.body.value.trim();if(!ctx||ctx.auditA||!body)return
+ v2Do(async()=>{const b=f.querySelector('button');b.disabled=true;try{await v2Edge('send',{data:{peer:ctx.peer,body}});if(f.isConnected)f.elements.body.value='';await v2LoadThread(true)}finally{b.disabled=false}})
+}
+function v2LocationAsk(){const el=$('v2Message');if(el){el.value='Sedang di mana? Mohon kabari jika sempat.';el.focus()}}
+function v2ShareLocation(){
+ const ctx=v2Chat,el=$('v2Message');if(!ctx||!el||ctx.auditA)return
+ if(!navigator.geolocation)return toast('Browser tidak mendukung berbagi lokasi.')
+ if(!confirm('Lokasi saat ini akan disiapkan sebagai pesan. Penerima dan admin dapat membacanya jika kamu mengirim pesan tersebut. Lanjutkan?'))return
+ navigator.geolocation.getCurrentPosition(p=>{
+  if(v2Chat!==ctx||$('v2Message')!==el)return
+  const lat=p.coords.latitude.toFixed(5),lng=p.coords.longitude.toFixed(5)
+  el.value='Lokasi saya saat ini: https://www.google.com/maps?q='+lat+','+lng
+  el.focus();toast('Lokasi siap. Tekan Kirim jika setuju.')
+ },()=>toast('Lokasi tidak tersedia atau izin ditolak.'),{enableHighAccuracy:false,timeout:12000,maximumAge:0})
+}
+function v2MessageBody(body){
+ const safe=esc(body)
+ return safe.replace(/https:\/\/www\.google\.com\/maps\?q=(-?\d{1,3}\.\d{5}),(-?\d{1,3}\.\d{5})/g,(m,a,b)=>Math.abs(Number(a))<=90&&Math.abs(Number(b))<=180?'<a href="'+m+'" target="_blank" rel="noopener noreferrer">Lihat lokasi yang dibagikan</a>':m)
+}
+function v2AssignPeer(){const peer=v2Chat?.peer;v2Assign(peer)}
+function v2Assign(peer=null){
+ if(v2Actor.role==='student')return
+ v2Do(async()=>{
+  v2Directory=(await v2RPC('directory')).filter(x=>x.role==='student')
+  v2AssignChoice=new Set(peer&&v2Directory.some(x=>x.id===peer)?[peer]:[])
+  const dt=new Date(Date.now()+25200000+60000).toISOString().slice(0,16)
+  modal('Berikan tugas','<form class=stack onsubmit="v2SubmitAssign(event)"><label>Pilih mahasiswa<input id=v2AssignSearch type=search placeholder="Cari nama" oninput="v2AssignFilter()"></label><div id=v2AssignList class=v2AssignList></div><small id=v2Selected></small>'+field('Acara / kegiatan','title','','text','required maxlength=200')+'<label>Instruksi<textarea name=detail maxlength=3000 rows=3 placeholder="Jelaskan pekerjaan"></textarea></label>'+field('Tanggal dan jam mulai (WIB)','scheduled_at',dt,'datetime-local','required min="'+dt+'"')+'<small>Tugas muncul otomatis di jurnal pada waktu terjadwal. Status mulai bukan konfirmasi pekerjaan telah dilakukan.</small><small id=v2Error role=alert></small><button class=primary>Kirim penugasan</button></form>')
+  v2AssignFilter()
+ })
+}
+function v2AssignFilter(){
+ const q=$('v2AssignSearch').value.toLowerCase()
+ $('v2AssignList').innerHTML=v2Directory.map((p,i)=>(p.name+' '+p.unit).toLowerCase().includes(q)?'<label class=v2Check><input type=checkbox '+(v2AssignChoice.has(p.id)?'checked':'')+' onchange="v2ToggleRecipient('+i+',this.checked)"><span>'+esc(p.name)+'<small>'+esc(p.unit)+'</small></span></label>':'').join('')||'<p class=dim>Belum ada mahasiswa aktif.</p>'
+ $('v2Selected').textContent=v2AssignChoice.size+' mahasiswa dipilih'
+}
+function v2ToggleRecipient(i,checked){const id=v2Directory[i].id;if(checked)v2AssignChoice.add(id);else v2AssignChoice.delete(id);$('v2Selected').textContent=v2AssignChoice.size+' mahasiswa dipilih'}
+function v2SubmitAssign(e){
+ e.preventDefault();const f=e.target,data=Object.fromEntries(new FormData(f));if(!v2AssignChoice.size)return toast('Pilih mahasiswa terlebih dahulu.')
+ v2Do(async()=>{await v2Edge('assign',{data:{title:data.title,detail:data.detail,scheduled_at:data.scheduled_at+':00+07:00',recipients:[...v2AssignChoice]}});toast('Tugas terjadwal berhasil dikirim');setTimeout(v2Tasks,0)})
+}
+function v2TaskStatus(q){return q.state==='canceled'?'Dibatalkan (status magang berubah)':q.state==='done'?'Selesai':q.state==='started'?'Sedang dikerjakan (otomatis)':'Terjadwal'}
+function v2Tasks(){
+ v2Chat=null
+ modal('Penugasan','<div class=stack>'+(v2Actor.role!=='student'?btn(icon('clipboard-plus')+' Beri tugas','v2Assign()','primary'):'')+'<div id=v2TaskList class=stack>Memuat…</div><small id=v2Error role=alert></small></div>')
+ void v2FillTasks().catch(e=>{if($('v2Error'))$('v2Error').textContent=e.message})
+}
+async function v2FillTasks(){
+ const r=await v2RPC('tasks'),el=$('v2TaskList');if(!el)return
+ v2TasksRows=r
+ el.innerHTML=r.map((p,i)=>btn('<span class="v2Initial '+(p.state==='done'?'v2Done':'')+'">'+icon(p.state==='done'?'check':'clipboard-list')+'</span><div class=grow><b>'+esc(p.title)+'</b><small>'+esc(v2date(p.scheduled_at))+' · '+esc(v2Actor.role==='student'?p.issuer:p.recipient_name)+'</small><small>'+esc(v2TaskStatus(p))+'</small></div>'+icon('chevron-right'),'v2TaskDetail('+i+')','entry v2Person')).join('')||'<p class=dim>Belum ada penugasan.</p>';init()
+}
+function v2TaskDetail(i){const p=v2TasksRows[i];if(p)v2TaskDetailId(p.id)}
+function v2TaskDetailId(id){v2Do(async()=>{
+ const rows=await v2RPC('tasks',{id}),p=rows[0];if(!p)throw Error('Tugas tidak tersedia.')
+ v2Chat=null;const can=v2Actor.role==='student'&&p.recipient===v2Actor.id&&p.state==='started'
+ modal('Detail penugasan','<div class=stack><div class="panel stack"><h3>'+esc(p.title)+'</h3><p class=v2MessageText>'+esc(p.detail||'Tidak ada instruksi tambahan.')+'</p><small>Pemberi tugas: '+esc(p.issuer)+'</small><small>Mahasiswa: '+esc(p.recipient_name)+'</small><small>Jadwal: '+esc(v2date(p.scheduled_at))+'</small><b>'+esc(v2TaskStatus(p))+'</b>'+(p.started_at?'<small>Dicatat server: '+esc(v2date(p.started_at))+'</small>':'')+(p.finished_at?'<small>Selesai: '+esc(v2date(p.finished_at))+'</small><p class=v2MessageText>'+esc(p.result)+'</p>':'')+'</div>'+(can?'<form class=stack onsubmit="v2Complete(event,\''+p.id+'\')"><label>Hasil pekerjaan<textarea name=result rows=4 required maxlength=3000></textarea></label>'+field('Kendala','problem','','text','maxlength=1000')+field('Saran','advice','','text','maxlength=1000')+'<small id=v2Error role=alert></small><button class=primary>Simpan hasil dan selesaikan tugas</button></form>':'')+btn('Kembali ke penugasan','v2Tasks()','soft')+'</div>')
+})}
+function v2Complete(e,id){
+ e.preventDefault();const data=Object.fromEntries(new FormData(e.target))
+ v2Do(async()=>{await v2Edge('complete',{data:{...data,id}});const r=await rpc('list');people=r.rows;idx=0;render();toast('Hasil disimpan ke jurnal');setTimeout(v2Tasks,0)})
+}
+editLog=function(i){
+ const l=me().logs[i]
+ if(l?.task_id&&v2Actor)return v2TaskDetailId(l.task_id)
+ return v2BaseEditLog(i)
+}
+async function v2PushPanel(){
+ const supported='Notification' in window&&'serviceWorker'in navigator&&'PushManager'in window
+ const enabled=storageGet('lahar-v2-push-owner')===v2Actor?.id
+ modal('Notifikasi HP','<div class=stack><div class="v2Privacy">'+icon('bell')+' Aktifkan hanya di perangkat pribadi. Notifikasi menampilkan pemberitahuan umum, bukan isi chat. Tetap aktif setelah absen pulang, tetapi bisa dinonaktifkan sewaktu-waktu.</div>'+(supported?'<p>Status izin browser: '+esc(Notification.permission)+'</p>'+(enabled?btn('Nonaktifkan notifikasi','v2DisablePush(true)','soft'):btn('Aktifkan notifikasi','v2EnablePush()','primary')):'<p>Browser/perangkat belum mendukung Web Push. Pada iPhone, tambahkan LAHAR ke Layar Utama dan buka dari ikon tersebut.</p>')+'<small>Chat tetap tersedia ketika aplikasi dibuka, meski notifikasi ditolak atau tidak didukung.</small><small id=v2Error role=alert></small></div>')
+}
+function v2B64(s){return Uint8Array.from(atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))}
+async function v2EnablePush(){
+ if(!v2Actor)return
+ // Permission prompt must be directly triggered by a tap (including on iOS).
+ const perm=await Notification.requestPermission().catch(()=>'denied')
+ if(perm!=='granted')return toast('Izin notifikasi belum diberikan.')
+ v2Do(async()=>{
+  const owner=v2Actor.id,r=await v2Edge('push_key')
+  const sw=await Promise.race([navigator.serviceWorker.ready,new Promise((_,rej)=>setTimeout(()=>rej(Error('Service worker belum siap. Muat ulang LAHAR.')),10000))])
+  let sub=await sw.pushManager.getSubscription()
+  if(sub&&storageGet('lahar-v2-push-owner')!==owner){await sub.unsubscribe();sub=null}
+  if(!sub)sub=await sw.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:v2B64(r.key)})
+  await v2Edge('push_save',{subscription:sub.toJSON()})
+  storageSet('lahar-v2-push-owner',owner);toast('Notifikasi diaktifkan');await v2PushPanel()
+ })
+}
+async function v2DisablePush(show=true){
+ try{
+  if('serviceWorker'in navigator&&'PushManager'in window){
+   const sw=await navigator.serviceWorker.getRegistration('./');const sub=await sw?.pushManager.getSubscription()
+   if(sub){if(v2Actor)await v2RPC('push_remove',{endpoint:sub.endpoint}).catch(()=>{});await sub.unsubscribe()}
+  }
+ }finally{storageSet('lahar-v2-push-owner','')}
+ if(show){toast('Notifikasi dinonaktifkan');await v2PushPanel()}
+}
+
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.type==='lahar-open-chat'){if(v2Actor)void v2OpenInbox();else try{history.replaceState(null,'',appBase+'?chat=1')}catch{}}})
+
 boot()
 
 </script></body></html>
