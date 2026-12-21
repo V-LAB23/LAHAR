@@ -7,7 +7,7 @@ self.addEventListener('fetch',e=>{
  e.respondWith(fetch(e.request).catch(()=>new Response('<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LAHAR</title><style>body{background:#251a39;color:#ffedc4;font:18px system-ui;padding:35px;max-width:400px;margin:auto}button{padding:14px 20px;background:#ffc955;border:0;border-radius:12px;font:700 17px system-ui}</style><h1>LAHAR</h1><p>Belum terhubung ke internet. Presensi dan laporan membutuhkan koneksi.</p><button onclick="location.reload()">Coba lagi</button></html>',{status:503,headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}})));
 });
 // Keep payload generic; route IDs are opaque and always authorized again by the app.
-const allowedBody=['Kamu menerima penugasan baru.','Ada penugasan yang selesai.','Ada pesan baru.','Tugas akan dimulai dalam 15 menit.','Tugas terjadwal sudah dimulai.','Ada pengingat penugasan.'];
+const allowedBody=['Kamu menerima penugasan baru.','Ada penugasan yang selesai.','Ada pesan baru.','Tugas akan dimulai dalam 15 menit.','Tugas terjadwal sudah dimulai.','Ada pengingat penugasan.','Ada perubahan penugasan.','Ada penugasan yang dibatalkan.'];
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 function safeRoute(value){
  try{

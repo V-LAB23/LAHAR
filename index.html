@@ -412,6 +412,59 @@ dialog .enrollment{gap:12px;min-width:0}.enrollment input,.enrollment select,.en
 @media(max-width:520px){.v22ChatDialog article{max-height:87dvh}.v22ChatDialog .v22Thread{height:min(38dvh,370px)}.v22MessageLine .v2Bubble{max-width:87%}.v22Composer .v22Attach{width:37px;min-width:37px}.v22Composer .v22Send{width:43px;min-width:43px}.v22TaskList{max-height:40dvh}.v22BoardHeader{font-size:12px}.v22Filter{font-size:11px;padding:6px 8px}.v22TaskBody>b{font-size:14px}}
 @media(max-height:620px){.v22ChatDialog .v22Thread{height:30dvh}.v22TaskList{max-height:32dvh}}
 @media(prefers-reduced-motion:reduce){.v22Thread{scroll-behavior:auto}.v22MessageLine .v2Bubble,.v22PeerStatus.typing:before,.v22Highlight{animation:none}.v22ProgressTrack i{transition:none}}
+
+/* V2.3 task lifecycle — reuse the illustrated LAHAR theme and responsive modal system. */
+.v23StatusLine{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.v23Late{border-left-color:#e16868!important}
+.v23LateTag{align-self:flex-start;color:#ffe2dd;background:#763b4d;border:1px solid #ab6470;font:700 10px DM,sans-serif;border-radius:20px;padding:3px 8px}
+.v23Progress{display:flex;align-items:center;gap:8px;min-width:0}
+.v23ProgressTrack{height:10px;background:#171626;border:1px solid #554967;border-radius:20px;flex:1;overflow:hidden}
+.v23ProgressTrack i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#c694ff,#86d9c1);transition:width .3s ease}
+.v23Progress b{flex:none;font:800 14px Outfit,sans-serif;color:#b6ecdc;min-width:32px;text-align:right}
+.v23Progress.compact{max-width:280px;gap:5px}
+.v23Progress.compact .v23ProgressTrack{height:6px}.v23Progress.compact b{font-size:10px;min-width:24px}
+.v23DetailDialog{width:min(94vw,660px)!important;max-width:660px!important;max-height:94dvh}
+.v23DetailDialog article{overflow:auto!important;max-height:89dvh;scrollbar-width:thin}
+.v23Hero{display:flex;flex-direction:column;gap:11px;padding:16px;background:linear-gradient(145deg,#3a3151 0%,#27233c 100%);border:1px solid #725e83;border-radius:16px}
+.v23Hero h3{font-size:21px;line-height:1.15;color:#ffe3ae;margin:0;overflow-wrap:anywhere}
+.v23Hero p{margin:0;color:#e8deeb;font:500 14px/1.45 DM,sans-serif;overflow-wrap:anywhere}
+.v23Dates,.v23People{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.v23Dates>div{display:flex;align-items:flex-start;gap:8px;min-width:0;background:#211c32aa;border:1px solid #554662;border-radius:10px;padding:9px}
+.v23Dates svg{width:18px;height:18px;color:#ffd17b;flex:none}
+.v23Dates span,.v23People span{display:flex;flex-direction:column;gap:4px;min-width:0;overflow-wrap:anywhere}
+.v23Dates small,.v23People small,.v23ProgressSection>small{font-size:10px;color:#d2c2de}
+.v23Dates b,.v23People b{font-size:12px;color:#fff0ce;line-height:1.35}
+.v23People{padding:7px 0;border-bottom:1px solid #594b64;border-top:1px solid #594b64}
+.v23ProgressSection{display:flex;flex-direction:column;gap:7px}
+.v23ProgressSection p,.v23Result p{white-space:pre-wrap;font-size:12px}
+.v23Actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.v23Actions button{flex:1;white-space:nowrap;font-size:12px;min-height:39px;padding:8px 10px}
+.v23Danger{background:#733a50!important;color:#ffe4d8!important;border:1px solid #b26b76!important;border-radius:12px;padding:11px;font-weight:800;box-shadow:0 3px 0 #3d2635}
+.v23Danger:hover{background:#88455b!important}
+.v23CancelInfo{background:#563044;border:1px solid #a4616d;border-radius:11px;padding:11px;display:flex;flex-direction:column;gap:6px;color:#ffe1d9}
+.v23Result{background:#28534670;border:1px solid #528a75;border-radius:11px;padding:11px;display:flex;flex-direction:column;gap:6px}
+.v23History,.v23Finish{border:1px solid #665573;background:#2d2740;border-radius:12px;padding:11px}
+.v23History summary,.v23Finish summary{display:flex;gap:7px;align-items:center;cursor:pointer;list-style:none;font-weight:800;color:#ffe3b2;font-size:14px}
+.v23History summary::-webkit-details-marker,.v23Finish summary::-webkit-details-marker{display:none}
+.v23History summary:after,.v23Finish summary:after{content:'▾';margin-left:auto;color:#c9b8db}.v23History[open] summary:after,.v23Finish[open] summary:after{content:'▴'}
+.v23History summary svg,.v23Finish summary svg{width:17px;height:17px;flex:none}
+.v23History summary b{font-size:11px;background:#4c3e62;padding:3px 7px;border-radius:20px}
+.v23Timeline{display:flex;flex-direction:column;gap:3px;margin-top:12px;padding-left:3px;max-height:34dvh;overflow:auto;scrollbar-width:thin}
+.v23Event{position:relative;display:flex;gap:10px;padding:0 0 11px 8px;border-left:1px solid #625373;margin-left:4px;min-width:0}
+.v23Event>i{position:absolute;top:4px;left:-4px;width:7px;height:7px;background:#efb65a;border-radius:99px;border:1px solid #ffdf9e}
+.v23Event>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.v23Event b{font-size:12px;color:#f6dec1}
+.v23Event small{font-size:10px;color:#c5b6d3}
+.v23Event p{margin:0;color:#e0d2e3;font:500 12px/1.4 DM,sans-serif;overflow-wrap:anywhere}
+.v23Finish form{margin-top:12px}
+.v23Version{font-size:11px;color:#aa98c5;text-align:center}
+.v23RangeCard{border:1px solid #6a547e;border-radius:16px;background:linear-gradient(150deg,#3f3454,#28223d);padding:18px 14px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.v23RangeCard output{font:900 44px Outfit,sans-serif;color:#ffcf7c}
+.v23RangeCard input[type=range]{width:100%;height:30px;accent-color:#ffc45c;padding:0!important}
+.v23RangeCard>div{display:flex;justify-content:space-between;width:100%;gap:10px}
+.v23RangeCard small{font-size:10px;color:#cab8d6}
+@media(max-width:520px){.v23DetailDialog article{max-height:86dvh}.v23Hero{padding:12px}.v23Hero h3{font-size:19px}.v23Dates{gap:6px}.v23Dates>div{padding:7px;gap:5px}.v23Dates svg{width:15px}.v23Dates b{font-size:11px}.v23People b{font-size:11px}.v23Actions button{font-size:11px;padding:7px}.v23Progress.compact{max-width:220px}.v23Timeline{max-height:30dvh}}
+@media(prefers-reduced-motion:reduce){.v23ProgressTrack i{transition:none}}
 </style></head><body><div id=root></div><dialog id=pop></dialog><div id=tip></div>
 <script>const config={url:"https://jfizxraqvzkoxbegizat.supabase.co",key:"sb_publishable_iX5o9Ir-4qBdjH_6sfVmpQ_fZsEmC1S"}
 
@@ -1399,6 +1452,7 @@ for(let i=6;i<15;i++)new Image().src=art['hero'+i]
 // LAHAR V2 UI extension; keeps the stable V1.2 visual renderer and RPCs.
 let v2Actor=null,v2Channel=null,v2Timer=null,v2Working=false,v2Unread=0,v2TaskCount=0,v2Chat=null,v2Epoch=0,v2ThreadKey='',v2Older=[],v2Directory=[],v2StaffRows=[],v2AuditRows=[],v2InboxRows=[],v2TasksRows=[],v2AssignChoice=new Set(),v2HomeLoading=false,v2BadgeSeq=0
 let v22StatusTimer=null,v22StatusBusy=false,v22LastTyping=0,v22PhotoToken=0,v22DraftPhoto='',v22DraftBusy=false,v22Reply=null,v22ThreadRows=[],v22Photos=new Map(),v22PhotoPending=new Set(),v22HasMore=true,v22NoticeSeen=new Set(),v22TaskFilter='all',v22RouteSeq=0
+let v23Current=null
 const v22Uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x)
 const v22PhotoOk=x=>typeof x==='string'&&x.length<=125000&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(x)
 const v2BaseRender=render,v2BaseLogin=loginScreen,v2BaseLeave=leaveAccount,v2BaseAccount=account,v2BaseEditLog=editLog
@@ -1464,7 +1518,7 @@ signV12=async function(e){
  finally{busy=false;if(f.isConnected)f.querySelector('[type=submit]').disabled=false}
 }
 async function v2Stop(){
- ++v2Epoch;++v22RouteSeq;clearInterval(v2Timer);v2Timer=null;clearInterval(v22StatusTimer);v22StatusTimer=null;v22StatusBusy=false;v22NoticeSeen.clear();v22ResetThread()
+ ++v2Epoch;++v22RouteSeq;clearInterval(v2Timer);v2Timer=null;clearInterval(v22StatusTimer);v22StatusTimer=null;v22StatusBusy=false;v22NoticeSeen.clear();v23Current=null;v22ResetThread()
  if(v2Channel){try{await client.removeChannel(v2Channel)}catch{};v2Channel=null}
  v2Actor=null;v2Chat=null;v2Older=[];v2TasksRows=[];v2Directory=[];v2InboxRows=[];v2AuditRows=[];v2StaffRows=[];v2Unread=0;v2TaskCount=0;v2ThreadKey='';v2HomeLoading=false;v2Working=false
 }
@@ -1796,7 +1850,7 @@ function v2Assign(peer=null){
   v2Directory=(await v2RPC('directory')).filter(x=>x.role==='student')
   v2AssignChoice=new Set(peer&&v2Directory.some(x=>x.id===peer)?[peer]:[])
   const dt=new Date(Date.now()+25200000+60000).toISOString().slice(0,16)
-  modal('Berikan tugas','<form class=stack onsubmit="v2SubmitAssign(event)"><label>Pilih mahasiswa<input id=v2AssignSearch type=search placeholder="Cari nama" oninput="v2AssignFilter()"></label><div id=v2AssignList class=v2AssignList></div><small id=v2Selected></small>'+field('Acara / kegiatan','title','','text','required maxlength=200')+'<label>Instruksi<textarea name=detail maxlength=3000 rows=3 placeholder="Jelaskan pekerjaan"></textarea></label>'+field('Tanggal dan jam mulai (WIB)','scheduled_at',dt,'datetime-local','required min="'+dt+'"')+'<small>Tugas muncul otomatis di jurnal pada waktu terjadwal. Status mulai bukan konfirmasi pekerjaan telah dilakukan.</small><small id=v2Error role=alert></small><button class=primary>Kirim penugasan</button></form>')
+  modal('Berikan tugas','<form class=stack onsubmit="v2SubmitAssign(event)"><label>Pilih mahasiswa<input id=v2AssignSearch type=search placeholder="Cari nama" oninput="v2AssignFilter()"></label><div id=v2AssignList class=v2AssignList></div><small id=v2Selected></small>'+field('Acara / kegiatan','title','','text','required maxlength=200')+'<label>Instruksi<textarea name=detail maxlength=3000 rows=3 placeholder="Jelaskan pekerjaan"></textarea></label>'+field('Tanggal dan jam mulai (WIB)','scheduled_at',dt,'datetime-local','required min="'+dt+'"')+field('Target selesai (opsional, WIB)','deadline_at','','datetime-local','')+'<small>Tugas muncul otomatis di jurnal pada waktu terjadwal. Status mulai bukan konfirmasi pekerjaan telah dilakukan.</small><small id=v2Error role=alert></small><button class=primary>Kirim penugasan</button></form>')
   v2AssignFilter()
  })
 }
@@ -1807,14 +1861,14 @@ function v2AssignFilter(){
 }
 function v2ToggleRecipient(i,checked){const id=v2Directory[i].id;if(checked)v2AssignChoice.add(id);else v2AssignChoice.delete(id);$('v2Selected').textContent=v2AssignChoice.size+' mahasiswa dipilih'}
 function v2SubmitAssign(e){
- e.preventDefault();const f=e.target,data=Object.fromEntries(new FormData(f));if(!v2AssignChoice.size)return toast('Pilih mahasiswa terlebih dahulu.')
- v2Do(async()=>{await v2Edge('assign',{data:{title:data.title,detail:data.detail,scheduled_at:data.scheduled_at+':00+07:00',recipients:[...v2AssignChoice]}});toast('Tugas terjadwal berhasil dikirim');setTimeout(v2Tasks,0)})
+ e.preventDefault();const f=e.target,data=Object.fromEntries(new FormData(f));if(!v2AssignChoice.size)return toast('Pilih mahasiswa terlebih dahulu.');if(data.deadline_at&&data.deadline_at<=data.scheduled_at)return toast('Target selesai harus setelah waktu mulai.')
+ v2Do(async()=>{await v2Edge('assign',{data:{title:data.title,detail:data.detail,scheduled_at:v23Wib(data.scheduled_at),deadline_at:v23Wib(data.deadline_at),recipients:[...v2AssignChoice]}});toast('Tugas terjadwal berhasil dikirim');setTimeout(v2Tasks,0)})
 }
-function v2TaskStatus(q){return q.state==='canceled'?'Dibatalkan (status magang berubah)':q.state==='done'?'Selesai':q.state==='started'?'Sedang dikerjakan (otomatis)':'Terjadwal'}
+function v2TaskStatus(q){return q.state==='canceled'?(q.cancel_reason?'Dibatalkan':'Dibatalkan (status magang berubah)'):q.state==='done'?'Selesai':q.state==='started'?'Sedang dikerjakan (otomatis)':'Terjadwal'}
 function v22Reminders(rows){
  if(!Array.isArray(rows)||document.hidden||!v2Actor||v2Actor.role!=='student')return
- const unseen=rows.filter(p=>v22Uuid(p.id)&&!v22NoticeSeen.has(p.id+':'+p.notice))
- for(const p of unseen)v22NoticeSeen.add(p.id+':'+p.notice)
+ const unseen=rows.filter(p=>v22Uuid(p.id)&&!v22NoticeSeen.has(p.id+':'+p.notice+':'+(p.version||0)))
+ for(const p of unseen)v22NoticeSeen.add(p.id+':'+p.notice+':'+(p.version||0))
  if(unseen.length&&!(pop.open&&$('v2TaskList')))toast(unseen.length>1?'Ada '+unseen.length+' pengingat tugas. Buka menu Tugas.':(unseen[0].notice==='soon'?'Mulai dalam 15 menit: ':'Tugas terjadwal dimulai: ')+unseen[0].title)
 }
 function v22TaskCountdown(q){
@@ -1840,29 +1894,110 @@ async function v2FillTasks(){
  if(epoch!==v2Epoch||!pop.open||$('v2TaskList')!==el)return
  v22PaintTasks()
 }
-function v22FilterTasks(state){if(['all','planned','started','done','canceled'].includes(state)){v22TaskFilter=state;v22PaintTasks()}}
+function v22FilterTasks(state){if(['all','planned','started','done','canceled','overdue'].includes(state)){v22TaskFilter=state;v22PaintTasks()}}
 function v22PaintTasks(){
  const el=$('v2TaskList');if(!el)return
- const counts={all:v2TasksRows.length,planned:0,started:0,done:0,canceled:0}
- for(const q of v2TasksRows)if(q.state in counts)counts[q.state]++
+ const counts={all:v2TasksRows.length,planned:0,started:0,done:0,canceled:0,overdue:0}
+ for(const q of v2TasksRows){if(q.state in counts)counts[q.state]++;if(v23Overdue(q))counts.overdue++}
  const total=counts.planned+counts.started+counts.done,percent=total?Math.round(counts.done/total*100):0
- $('v22TaskSummary').innerHTML='<div class=v22ProgressTop><strong>'+counts.done+' <small>/ '+total+' selesai</small></strong><b>'+percent+'%</b></div><div class=v22ProgressTrack role=progressbar aria-valuenow="'+percent+'" aria-valuemin=0 aria-valuemax=100><i style="width:'+percent+'%"></i></div><small>'+counts.planned+' terjadwal · '+counts.started+' berjalan · '+counts.canceled+' batal</small>'
- $('v22TaskFilters').innerHTML=[['all','Semua'],['planned','Jadwal'],['started','Berjalan'],['done','Selesai'],['canceled','Batal']].map(([key,label])=>'<button type=button class="v22Filter '+(v22TaskFilter===key?'selected':'')+'" aria-pressed="'+(v22TaskFilter===key)+'" onclick="v22FilterTasks(\''+key+'\')">'+label+' <b>'+counts[key]+'</b></button>').join('')
+ $('v22TaskSummary').innerHTML='<div class=v22ProgressTop><strong>'+counts.done+' <small>/ '+total+' selesai</small></strong><b>'+percent+'%</b></div><div class=v22ProgressTrack role=progressbar aria-valuenow="'+percent+'" aria-valuemin=0 aria-valuemax=100><i style="width:'+percent+'%"></i></div><small>'+counts.planned+' terjadwal · '+counts.started+' berjalan · '+counts.canceled+' batal'+(counts.overdue?' · '+counts.overdue+' lewat target':'')+'</small>'
+ $('v22TaskFilters').innerHTML=[['all','Semua'],['planned','Jadwal'],['started','Berjalan'],['done','Selesai'],['canceled','Batal'],['overdue','Lewat target']].map(([key,label])=>'<button type=button class="v22Filter '+(v22TaskFilter===key?'selected':'')+'" aria-pressed="'+(v22TaskFilter===key)+'" onclick="v22FilterTasks(\''+key+'\')">'+label+' <b>'+counts[key]+'</b></button>').join('')
  const query=($('v22TaskSearch')?.value||'').trim().toLowerCase(),rank={started:0,planned:1,done:2,canceled:3}
- const rows=v2TasksRows.map((p,i)=>({p,i})).filter(({p})=>(v22TaskFilter==='all'||v22TaskFilter===p.state)&&(!query||[p.title,p.issuer,p.recipient_name,p.detail].join(' ').toLowerCase().includes(query))).sort((a,b)=>(rank[a.p.state]??9)-(rank[b.p.state]??9)||(a.p.state==='planned'?Date.parse(a.p.scheduled_at)-Date.parse(b.p.scheduled_at):Date.parse(b.p.scheduled_at)-Date.parse(a.p.scheduled_at)))
+ const rows=v2TasksRows.map((p,i)=>({p,i})).filter(({p})=>(v22TaskFilter==='all'||v22TaskFilter===p.state||(v22TaskFilter==='overdue'&&v23Overdue(p)))&&(!query||[p.title,p.issuer,p.recipient_name,p.detail].join(' ').toLowerCase().includes(query))).sort((a,b)=>(rank[a.p.state]??9)-(rank[b.p.state]??9)||(a.p.state==='planned'?Date.parse(a.p.scheduled_at)-Date.parse(b.p.scheduled_at):Date.parse(b.p.scheduled_at)-Date.parse(a.p.scheduled_at)))
  const artIcon=state=>icon(state==='done'?'check-circle-2':state==='started'?'hourglass':state==='canceled'?'x-circle':'calendar-clock')
  el.innerHTML=rows.map(({p,i})=>{
-  const imminent=v22TaskCountdown(p),person=v2Actor.role==='student'?p.issuer:p.recipient_name
-  return '<button type=button class="v22TaskRow state-'+p.state+'" onclick="v2TaskDetail('+i+')"><span class=v22TaskPin>'+artIcon(p.state)+'</span><span class=v22TaskBody><b>'+esc(p.title)+'</b><small>'+esc(person||'')+' · '+esc(v2date(p.scheduled_at))+'</small><span class=v22TaskStatus>'+esc(v2TaskStatus(p))+'</span>'+(imminent?'<small class=v22Imminent>'+esc(imminent)+'</small>':'')+'</span>'+icon('chevron-right')+'</button>'
+  const imminent=v22TaskCountdown(p),overdue=v23Overdue(p),person=v2Actor.role==='student'?p.issuer:p.recipient_name
+  return '<button type=button class="v22TaskRow state-'+p.state+(overdue?' v23Late':'')+'" onclick="v2TaskDetail('+i+')"><span class=v22TaskPin>'+artIcon(p.state)+'</span><span class=v22TaskBody><b>'+esc(p.title)+'</b><small>'+esc(person||'')+' · '+esc(v2date(p.scheduled_at))+'</small><span class=v23StatusLine><span class=v22TaskStatus>'+esc(v2TaskStatus(p))+'</span>'+(overdue?'<span class=v23LateTag>Lewat target</span>':'')+'</span>'+(imminent?'<small class=v22Imminent>'+esc(imminent)+'</small>':'')+(p.deadline_at?'<small>Target: '+esc(v2date(p.deadline_at))+'</small>':'')+((p.state==='started'||p.state==='done')?v23ProgressBar(p,true):'')+'</span>'+icon('chevron-right')+'</button>'
  }).join('')||'<div class=v21NoChat>'+icon('clipboard-list')+'<b>Tidak ada tugas pada daftar ini.</b></div>'
  init()
 }
 function v2TaskDetail(i){const p=v2TasksRows[i];if(p)v2TaskDetailId(p.id)}
+function v23Wib(v){
+ if(!v)return null
+ // datetime-local is explicitly shown as Asia/Jakarta, independent of device zone.
+ return String(v).length===16?v+':00+07:00':v+'+07:00'
+}
+function v23LocalTime(v){const ms=Date.parse(v);return Number.isFinite(ms)?new Date(ms+25200000).toISOString().slice(0,16):''}
+function v23Overdue(p){return ['planned','started'].includes(p.state)&&!!p.deadline_at&&Date.parse(p.deadline_at)<Date.now()}
+function v23Percent(p){return p.state==='done'?100:Math.max(0,Math.min(99,Number(p.progress)||0))}
+function v23ProgressBar(p,compact=false){
+ const n=v23Percent(p)
+ return '<div class="v23Progress '+(compact?'compact':'')+'"><div class=v23ProgressTrack role=progressbar aria-label="Progres dilaporkan" aria-valuemin=0 aria-valuemax=100 aria-valuenow="'+n+'"><i style="width:'+n+'%"></i></div><b>'+n+'%</b></div>'
+}
+function v23CanPlan(p){return !!p&&p.state==='planned'&&Date.parse(p.scheduled_at)>Date.now()&&(v2Actor.role==='admin'||(v2Actor.role==='staff'&&p.sender===v2Actor.id))}
+function v23CanProgress(p){return !!p&&p.state==='started'&&v2Actor.role==='student'&&p.recipient===v2Actor.id}
+function v23DateLine(value){return value?esc(v2date(value)):'Tidak ditentukan'}
+function v23HistoryHTML(p,history){
+ const events=[]
+ if(p.created_at)events.push({time:p.created_at,heading:'Tugas dibuat',name:p.issuer,info:''})
+ if(p.started_at)events.push({time:p.started_at,heading:'Tugas dimulai otomatis',name:'Sistem LAHAR',info:'Entri kegiatan dibuat; bukan bukti pekerjaan telah dilakukan.'})
+ if(p.finished_at)events.push({time:p.finished_at,heading:'Hasil pekerjaan disimpan',name:p.recipient_name,info:'Progres 100% · Selesai'})
+ if(p.state==='canceled'&&!p.canceled_at&&!history.some(x=>x.action==='cancel'))events.push({time:p.schedule_changed_at||p.scheduled_at,heading:'Dibatalkan oleh sistem',name:'LAHAR',info:'Status magang atau akun penerima berubah.'})
+ for(const h of history){
+  const d=h.info||{};let heading='',parts=[]
+  if(h.action==='edit'){
+   heading='Penugasan diperbarui'
+   if(d.old_title!==d.title)parts.push('Judul: '+(d.old_title||'')+' → '+(d.title||''))
+   if(d.old_start!==d.start)parts.push('Jadwal: '+(d.old_start?v2date(d.old_start):'–')+' → '+(d.start?v2date(d.start):'–'))
+   if(d.old_deadline!==d.deadline)parts.push('Target: '+(d.old_deadline?v2date(d.old_deadline):'Belum ditentukan')+' → '+(d.deadline?v2date(d.deadline):'Belum ditentukan'))
+   if(d.detail_changed)parts.push('Instruksi pekerjaan diubah')
+   if(d.reason)parts.push('Alasan: '+d.reason)
+  }else if(h.action==='cancel'){heading='Penugasan dibatalkan';if(d.reason)parts.push(d.reason)}
+  else if(h.action==='progress'){heading='Progres '+String(d.old??0)+'% → '+String(d.progress??0)+'%';if(d.note)parts.push(d.note)}
+  else continue
+  events.push({time:h.created_at,heading,name:h.actor_name,info:parts.join(' · ')})
+ }
+ events.sort((a,b)=>Date.parse(b.time)-Date.parse(a.time))
+ return '<details class=v23History><summary>'+icon('history')+' Riwayat penugasan <b>'+events.length+'</b></summary><div class=v23Timeline>'+events.map(e=>'<div class=v23Event><i></i><div><b>'+esc(e.heading)+'</b><small>'+esc(e.name||'')+' · '+v23DateLine(e.time)+'</small>'+(e.info?'<p>'+esc(e.info)+'</p>':'')+'</div></div>').join('')+(events.length?'':'<small>Belum ada perubahan.</small>')+'</div></details>'
+}
 function v2TaskDetailId(id){return v2Do(async()=>{
- const rows=await v2RPC('tasks',{id}),p=rows[0];if(!p)throw Error('Tugas tidak tersedia.');await v2RefreshBadges()
- v22StopTyping();v2Chat=null;v22ResetThread();const can=v2Actor.role==='student'&&p.recipient===v2Actor.id&&p.state==='started'
- modal('Detail penugasan','<div class=stack><div class="panel stack"><h3>'+esc(p.title)+'</h3><p class=v2MessageText>'+esc(p.detail||'Tidak ada instruksi tambahan.')+'</p><small>Pemberi tugas: '+esc(p.issuer)+'</small><small>Mahasiswa: '+esc(p.recipient_name)+'</small><small>Jadwal: '+esc(v2date(p.scheduled_at))+'</small><b>'+esc(v2TaskStatus(p))+'</b>'+(p.started_at?'<small>Dicatat server: '+esc(v2date(p.started_at))+'</small>':'')+(p.finished_at?'<small>Selesai: '+esc(v2date(p.finished_at))+'</small><p class=v2MessageText>'+esc(p.result)+'</p>':'')+'</div>'+(can?'<form class=stack onsubmit="v2Complete(event,\''+p.id+'\')"><label>Hasil pekerjaan<textarea name=result rows=4 required maxlength=3000></textarea></label>'+field('Kendala','problem','','text','maxlength=1000')+field('Saran','advice','','text','maxlength=1000')+'<small id=v2Error role=alert></small><button class=primary>Simpan hasil dan selesaikan tugas</button></form>':'')+btn('Kembali ke penugasan','v2Tasks()','soft')+'</div>')
+ const epoch=v2Epoch,rows=await v2RPC('tasks',{id}),p=rows[0];if(!p)throw Error('Tugas tidak tersedia.')
+ const history=await v2RPC('task_history',{id}).catch(()=>[])
+ await v2RefreshBadges();if(epoch!==v2Epoch||!v2Actor)return
+ v22StopTyping();v2Chat=null;v22ResetThread();v23Current=p
+ const can=v23CanProgress(p),plan=v23CanPlan(p),over=v23Overdue(p),peer=v2Actor.role==='student'?p.sender:p.recipient,hasPeer=v22Uuid(peer)&&peer!==v2Actor.id
+ const actions='<div class=v23Actions>'+(plan?btn(icon('calendar-clock')+' Ubah jadwal','v23OpenEdit()','soft')+btn(icon('x-circle')+' Batalkan','v23OpenCancel()','v23Danger'):'')+(can?btn(icon('list-checks')+' Update progres','v23OpenProgress()','primary'):'')+(hasPeer?btn(icon('message-circle')+' Chat','v23ContactTask()','soft'):'')+btn(icon('refresh-cw')+' Muat ulang','v23BackDetail()','soft')+'</div>'
+ modal('Detail penugasan','<div class="stack v23TaskDetail" id=v23Detail><div class="v23Hero state-'+p.state+'"><div class=v23StatusLine><span class=v22TaskStatus>'+esc(v2TaskStatus(p))+'</span>'+(over?'<span class=v23LateTag>Lewat target</span>':'')+'</div><h3>'+esc(p.title)+'</h3><p class=v2MessageText>'+esc(p.detail||'Tidak ada instruksi tambahan.')+'</p><div class=v23Dates><div>'+icon('calendar-clock')+'<span><small>Mulai</small><b>'+v23DateLine(p.scheduled_at)+'</b></span></div><div>'+icon('flag')+'<span><small>Target selesai</small><b>'+v23DateLine(p.deadline_at)+'</b></span></div></div><div class=v23People><span><small>Pemberi tugas</small><b>'+esc(p.issuer||'')+'</b></span><span><small>Mahasiswa</small><b>'+esc(p.recipient_name||'')+'</b></span></div>'+(p.state==='started'||p.state==='done'?'<div class=v23ProgressSection><small>Progres dilaporkan mahasiswa</small>'+v23ProgressBar(p)+(p.progress_note?'<p class=v2MessageText>'+esc(p.progress_note)+'</p>':'')+'</div>':'')+(p.cancel_reason?'<div class=v23CancelInfo><b>Alasan pembatalan</b><p>'+esc(p.cancel_reason)+'</p></div>':'')+(p.finished_at?'<div class=v23Result><b>Hasil pekerjaan</b><p class=v2MessageText>'+esc(p.result||'')+'</p><small>'+v23DateLine(p.finished_at)+'</small></div>':'')+'</div>'+actions+(can?'<details class=v23Finish open><summary>'+icon('check-circle-2')+' Selesaikan pekerjaan</summary><form class=stack onsubmit="v2Complete(event,&quot;'+p.id+'&quot;)"><label>Hasil pekerjaan<textarea name=result rows=4 required maxlength=3000 placeholder="Tuliskan hasil yang benar-benar dikerjakan"></textarea></label>'+field('Kendala','problem','','text','maxlength=1000')+field('Saran','advice','','text','maxlength=1000')+'<button class=primary>Simpan hasil & selesaikan</button><small>Progres 100% tercatat ketika hasil disimpan ke jurnal.</small></form></details>':'')+v23HistoryHTML(p,Array.isArray(history)?history:[])+'<small id=v2Error role=alert></small>'+btn('Kembali ke penugasan','v2Tasks()','soft')+'</div>')
+ pop.classList.add('v2Dialog','v23DetailDialog')
 })}
+function v23BackDetail(){const p=v23Current;if(p&&v22Uuid(p.id))void v2TaskDetailId(p.id)}
+function v23ContactTask(){
+ const p=v23Current;if(!p)return
+ const student=v2Actor.role==='student',peer=student?p.sender:p.recipient,name=student?p.issuer:p.recipient_name
+ if(v22Uuid(peer)&&peer!==v2Actor.id)v2OpenThread(peer,name||'Percakapan')
+}
+function v23OpenEdit(){
+ const p=v23Current;if(!v23CanPlan(p))return toast('Tugas sudah tidak dapat diubah. Buka ulang detail.')
+ modal('Ubah penugasan','<form class="stack v23EditForm" onsubmit="v23SubmitEdit(event)"><small>Mahasiswa: '+esc(p.recipient_name)+'</small>'+field('Acara / kegiatan','title',p.title,'text','required maxlength=200')+'<label>Instruksi<textarea name=detail maxlength=3000 rows=3>'+esc(p.detail||'')+'</textarea></label>'+field('Mulai (WIB)','scheduled_at',v23LocalTime(p.scheduled_at),'datetime-local','required')+field('Target selesai (opsional, WIB)','deadline_at',v23LocalTime(p.deadline_at),'datetime-local','')+'<label>Alasan perubahan (opsional)<textarea name=reason maxlength=500 rows=2></textarea></label><small>Perubahan dikirim ke mahasiswa dan pemberi tugas terkait. Jadwal baru otomatis menggantikan sebelumnya.</small><small id=v2Error role=alert></small><button class=primary>Simpan perubahan</button>'+btn('Kembali','v23BackDetail()','soft')+'</form>')
+ pop.classList.add('v2Dialog')
+}
+function v23SubmitEdit(e){
+ e.preventDefault();const p=v23Current;if(!v23CanPlan(p))return toast('Tugas sudah tidak dapat diubah. Buka ulang detail.')
+ const data=Object.fromEntries(new FormData(e.target));if(data.deadline_at&&data.deadline_at<=data.scheduled_at)return toast('Target selesai harus setelah waktu mulai.')
+ v2Do(async()=>{const r=await v2Edge('task_edit',{data:{id:p.id,revision:p.revision,title:data.title,detail:data.detail,scheduled_at:v23Wib(data.scheduled_at),deadline_at:v23Wib(data.deadline_at),reason:data.reason}});toast(r.result?.unchanged?'Tidak ada perubahan':'Penugasan diperbarui');setTimeout(()=>v2TaskDetailId(p.id),0)})
+}
+function v23OpenCancel(){
+ const p=v23Current;if(!v23CanPlan(p))return toast('Tugas sudah tidak dapat dibatalkan. Buka ulang detail.')
+ modal('Batalkan penugasan','<form class=stack onsubmit="v23SubmitCancel(event)"><div class=v23CancelInfo><b>'+esc(p.title)+'</b><p>Tugas belum dimulai. Pembatalan mencegah kegiatan otomatis masuk jurnal dan tetap disimpan dalam riwayat.</p></div><label>Alasan pembatalan<textarea name=reason required maxlength=500 rows=3></textarea></label><small id=v2Error role=alert></small><button class=v23Danger type=submit>Batalkan tugas</button>'+btn('Kembali','v23BackDetail()','soft')+'</form>')
+ pop.classList.add('v2Dialog')
+}
+function v23SubmitCancel(e){
+ e.preventDefault();const p=v23Current;if(!v23CanPlan(p))return toast('Tugas sudah tidak dapat dibatalkan.')
+ const reason=e.target.elements.reason.value.trim();if(!reason)return toast('Isi alasan pembatalan.')
+ v2Do(async()=>{await v2Edge('task_cancel',{data:{id:p.id,revision:p.revision,reason}});toast('Penugasan dibatalkan');setTimeout(()=>v2TaskDetailId(p.id),0)})
+}
+function v23OpenProgress(){
+ const p=v23Current;if(!v23CanProgress(p))return toast('Progres belum dapat diperbarui.')
+ const n=v23Percent(p)
+ modal('Update progres','<form class="stack v23ProgressForm" onsubmit="v23SubmitProgress(event)"><small>'+esc(p.title)+'</small><div class=v23RangeCard><output id=v23RangeOut>'+n+'%</output><input type=range name=progress min=0 max=99 step=1 value="'+n+'" oninput="v23Range(this)" aria-label="Progres pekerjaan"><div><small>Belum dikerjakan</small><small>Hampir selesai</small></div></div><label>Catatan progres (opsional)<textarea name=note maxlength=1000 rows=4 placeholder="Contoh: 4 dari 10 berkas sudah diperiksa">'+esc(p.progress_note||'')+'</textarea></label><small>Progres adalah laporan mahasiswa. Untuk 100%, gunakan Selesaikan pekerjaan dan isi hasil aktual.</small><small id=v2Error role=alert></small><button class=primary>Simpan progres</button>'+btn('Kembali','v23BackDetail()','soft')+'</form>')
+ pop.classList.add('v2Dialog')
+}
+function v23Range(el){const out=$('v23RangeOut');if(out)out.textContent=el.value+'%'}
+function v23SubmitProgress(e){
+ e.preventDefault();const p=v23Current;if(!v23CanProgress(p))return toast('Progres belum dapat diperbarui.')
+ const data=Object.fromEntries(new FormData(e.target))
+ v2Do(async()=>{const r=await v2RPC('task_progress',{id:p.id,revision:p.revision,progress:Number(data.progress),note:data.note});toast(r?.unchanged?'Tidak ada perubahan':'Progres disimpan');setTimeout(()=>v2TaskDetailId(p.id),0)})
+}
 function v2Complete(e,id){
  e.preventDefault();const data=Object.fromEntries(new FormData(e.target))
  v2Do(async()=>{await v2Edge('complete',{data:{...data,id}});const r=await rpc('list');people=r.rows;idx=0;render();toast('Hasil disimpan ke jurnal');setTimeout(v2Tasks,0)})
@@ -1875,7 +2010,7 @@ editLog=function(i){
 async function v2PushPanel(){
  const supported='Notification' in window&&'serviceWorker'in navigator&&'PushManager'in window
  const enabled=storageGet('lahar-v2-push-owner')===v2Actor?.id
- modal('Notifikasi HP','<div class=stack><div class="v2Privacy">'+icon('bell')+' Aktifkan hanya di perangkat pribadi. Notifikasi menampilkan pemberitahuan umum, bukan isi chat. Tetap aktif setelah absen pulang, tetapi bisa dinonaktifkan sewaktu-waktu.</div>'+(supported?'<p>Status izin browser: '+esc(Notification.permission)+'</p>'+(enabled?btn('Nonaktifkan notifikasi','v2DisablePush(true)','soft'):btn('Aktifkan notifikasi','v2EnablePush()','primary')):'<p>Browser/perangkat belum mendukung Web Push. Pada iPhone, tambahkan LAHAR ke Layar Utama dan buka dari ikon tersebut.</p>')+'<small>Notifikasi membuka chat atau detail tugas yang terkait. Pengingat 15 menit sebelum tugas dan saat mulai dapat dikirim ketika Cron aktif. Chat tetap tersedia jika izin notifikasi ditolak.</small><small id=v2Error role=alert></small></div>')
+ modal('Notifikasi HP','<div class=stack><div class="v2Privacy">'+icon('bell')+' Aktifkan hanya di perangkat pribadi. Notifikasi menampilkan pemberitahuan umum, bukan isi chat. Tetap aktif setelah absen pulang, tetapi bisa dinonaktifkan sewaktu-waktu.</div>'+(supported?'<p>Status izin browser: '+esc(Notification.permission)+'</p>'+(enabled?btn('Nonaktifkan notifikasi','v2DisablePush(true)','soft'):btn('Aktifkan notifikasi','v2EnablePush()','primary')):'<p>Browser/perangkat belum mendukung Web Push. Pada iPhone, tambahkan LAHAR ke Layar Utama dan buka dari ikon tersebut.</p>')+'<small>Notifikasi membuka chat atau detail tugas yang terkait. Pengingat 15 menit sebelum tugas dan saat mulai dapat dikirim ketika Cron aktif. Chat tetap tersedia jika izin notifikasi ditolak.</small><small class=v23Version>LAHAR V2.3 · Task Manager</small><small id=v2Error role=alert></small></div>')
 }
 function v2B64(s){return Uint8Array.from(atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))}
 async function v2EnablePush(){
