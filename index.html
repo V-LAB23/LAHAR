@@ -367,6 +367,51 @@ dialog .enrollment{gap:12px;min-width:0}.enrollment input,.enrollment select,.en
 .v21NoChat{display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;padding:25px 15px;color:#d1c2de}
 .v21NoChat>.lucide{width:34px;height:34px;color:#c6a6e2}.v21NoChat small{max-width:250px}
 @media(max-width:520px){.v21List{max-height:46dvh}.v21ChatRow{gap:9px;padding:9px 8px}.v21Avatar{width:42px;height:42px}.v21ChatMain strong{font-size:15px}.v21ChatMeta time{font-size:10px}}
+
+/* LAHAR V2.2 — same illustrated scene, one responsive work interface. */
+.v22ChatDialog{width:min(94vw,660px)!important;max-width:660px!important}
+.v22ChatDialog article{overflow:auto!important;scrollbar-width:thin;max-height:89dvh;overscroll-behavior:contain}
+.v22ChatLayout{gap:10px}
+.v22ThreadTop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.v22PeerStatus{display:flex;align-items:center;gap:6px;color:#c8bdd6;font-size:12px;font-weight:700;white-space:normal;text-align:right}
+.v22PeerStatus:before{content:"";width:8px;height:8px;border-radius:50%;background:#9b90ad;flex:none}
+.v22PeerStatus.online:before{background:#66d9ad;box-shadow:0 0 9px #67d8ad80}
+.v22PeerStatus.typing{color:#ffd795}.v22PeerStatus.typing:before{background:#ffc04d;animation:v22Pulse 1s ease-in-out infinite}
+@keyframes v22Pulse{50%{opacity:.45;transform:scale(.75)}}
+.v22Thread{height:min(41dvh,400px);padding:12px 8px;gap:12px;scroll-behavior:smooth}
+.v22MessageLine{display:flex;align-items:center;gap:6px;max-width:100%;min-width:0}
+.v22MessageLine.mine{justify-content:flex-start;flex-direction:row-reverse}
+.v22MessageLine.mine .v2Bubble{order:0}
+.v22MessageLine .v2Bubble{max-width:min(86%,430px);min-width:0;animation:v22MessageIn .18s cubic-bezier(.2,.8,.3,1)}
+@keyframes v22MessageIn{from{opacity:.5;translate:0 4px}to{opacity:1;translate:0 0}}
+.v22ReplyButton{display:grid;place-items:center;flex:none;width:32px;height:32px;padding:0;min-height:0;border-radius:50%;background:#302943;border:1px solid #57506e;color:#e0c9a4;box-shadow:none}
+.v22ReplyButton svg{width:16px;height:16px}
+.v22Quote{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;text-align:left;padding:7px 9px;background:#211b315e;border:0;border-left:3px solid #ecb65b;border-radius:6px;min-width:0;box-shadow:none}
+.v22Quote b{color:#ffd58c;font-size:11px}.v22Quote small{align-self:flex-start!important;color:#e0d3d9;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:left;word-break:break-word;font-size:11px}
+.v22Highlight{animation:v22Highlight 1.4s ease-out}@keyframes v22Highlight{0%,25%{background:#ffc35435;border-radius:10px}100%{background:transparent}}
+.v22PhotoBox{min-width:0;overflow:hidden;border-radius:8px}.v22PhotoBox img{width:100%;max-width:280px;max-height:250px;object-fit:contain;border-radius:8px;display:block}.v22PhotoButton{font-size:12px;gap:5px;min-height:36px;width:100%;padding:8px}
+.v22DraftArea{background:#302a41;padding:7px;border:1px solid #54476a;border-radius:10px;display:flex;flex-direction:column;gap:5px}.v22DraftArea[hidden]{display:none!important}
+.v22DraftRow{display:flex;align-items:center;gap:9px;padding:5px;border-radius:7px;background:#3b304c;min-width:0;border-left:3px solid #ffbf59}
+.v22DraftCopy{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.v22DraftCopy b{font-size:12px;color:#ffe0a2}.v22DraftCopy small{font-size:11px;color:#d6c5dd;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.v22DraftRow img{width:52px;height:52px;object-fit:cover;border-radius:7px}.v22DraftRow button{padding:5px;min-width:27px;min-height:27px;width:30px}.v22DraftRow button svg{width:15px}
+.v22PhotoWaiting{font-size:11px;color:#bcaacb}
+.v22Composer{align-items:center;gap:7px}.v22Composer input[type=file]{display:none!important}.v22Composer .v22Attach{width:42px;min-width:42px;height:44px;align-self:center;padding:6px}.v22Composer .v22Send{width:49px;min-width:49px;padding:8px;border-radius:12px}.v22Composer textarea{flex:1;min-height:42px;max-height:90px;padding:10px;margin:0!important;resize:none}
+.v22TaskDialog{width:min(94vw,660px)!important;max-width:660px!important}
+.v22BoardHeader{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:#e6d8c1}
+.v22BoardHeader .primary{min-height:38px;padding:8px 12px;font-size:13px}
+.v22TaskSummary{padding:14px;background:linear-gradient(140deg,#3a3151,#252139);border:1px solid #69557a;border-radius:14px;display:flex;flex-direction:column;gap:8px}
+.v22ProgressTop{display:flex;align-items:baseline;justify-content:space-between}.v22ProgressTop strong{font-size:26px;color:#ffdb8b}.v22ProgressTop small{font-size:12px;color:#d9cedd;font-weight:500}.v22ProgressTop>b{font:800 18px Outfit;color:#79e1c3}
+.v22ProgressTrack{height:10px;background:#1b182e;border-radius:20px;overflow:hidden;border:1px solid #55485e}.v22ProgressTrack i{display:block;height:100%;border-radius:18px;background:linear-gradient(90deg,#52ad9b,#9aebc9);transition:width .35s ease}
+.v22TaskSummary>small{font-size:11px;color:#c6b8d2}
+.v22TaskFilters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 1px 4px}.v22Filter{display:flex;gap:5px;align-items:center;white-space:nowrap;border-radius:20px;min-height:32px;padding:6px 10px;border:1px solid #665574;background:#322b46;color:#d7c9e3;font-size:12px;box-shadow:none}.v22Filter b{font-size:10px;background:#1d192b;padding:2px 6px;border-radius:20px;color:#e8d4b1}.v22Filter.selected{background:#ffc457;border-color:#ffe9ac;color:#38232d}.v22Filter.selected b{background:#a55a38;color:#fff4d8}
+.v22TaskList{display:flex;flex-direction:column;gap:7px;max-height:min(46dvh,480px);overflow:auto;scrollbar-width:thin;padding:2px;overscroll-behavior:contain}
+.v22TaskRow{display:flex;align-items:center;gap:11px;width:100%;min-height:77px;text-align:left;border:1px solid #574864;border-left:3px solid #d2aa71;border-radius:12px;padding:10px;background:#332d49;box-shadow:none;color:#ffeed1;transition:background .18s,border .18s;min-width:0}
+.v22TaskRow:hover{background:#403655}.v22TaskRow.state-started{border-left-color:#ffb44c}.v22TaskRow.state-done{border-left-color:#69cba1}.v22TaskRow.state-canceled{border-left-color:#c57880}
+.v22TaskRow>svg{flex:none;width:16px;color:#c2b1d3}.v22TaskPin{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:#55476a;color:#ffd995}.v22TaskPin svg{width:22px;height:22px}.state-done .v22TaskPin{background:#275b58;color:#b3f6d4}.state-started .v22TaskPin{background:#6e4d34;color:#ffe2a3}.state-canceled .v22TaskPin{background:#633c51;color:#f2c6bf}
+.v22TaskBody{display:flex;flex-direction:column;min-width:0;flex:1;gap:4px}.v22TaskBody>b{font:800 15px Outfit;overflow-wrap:anywhere}.v22TaskBody small{font:500 11px DM;color:#d0c2d8;overflow-wrap:anywhere}.v22TaskStatus{align-self:flex-start;border-radius:20px;background:#4d405f;color:#e8d2af;font:700 10px DM;padding:3px 8px}.state-started .v22TaskStatus{background:#6a4d35;color:#ffe0a3}.state-done .v22TaskStatus{background:#275d50;color:#b9f0cf}.state-canceled .v22TaskStatus{background:#61394d;color:#ffd1d0}.v22TaskBody .v22Imminent{color:#ffc981;font-weight:800}
+@media(max-width:520px){.v22ChatDialog article{max-height:87dvh}.v22ChatDialog .v22Thread{height:min(38dvh,370px)}.v22MessageLine .v2Bubble{max-width:87%}.v22Composer .v22Attach{width:37px;min-width:37px}.v22Composer .v22Send{width:43px;min-width:43px}.v22TaskList{max-height:40dvh}.v22BoardHeader{font-size:12px}.v22Filter{font-size:11px;padding:6px 8px}.v22TaskBody>b{font-size:14px}}
+@media(max-height:620px){.v22ChatDialog .v22Thread{height:30dvh}.v22TaskList{max-height:32dvh}}
+@media(prefers-reduced-motion:reduce){.v22Thread{scroll-behavior:auto}.v22MessageLine .v2Bubble,.v22PeerStatus.typing:before,.v22Highlight{animation:none}.v22ProgressTrack i{transition:none}}
 </style></head><body><div id=root></div><dialog id=pop></dialog><div id=tip></div>
 <script>const config={url:"https://jfizxraqvzkoxbegizat.supabase.co",key:"sb_publishable_iX5o9Ir-4qBdjH_6sfVmpQ_fZsEmC1S"}
 
@@ -1353,6 +1398,9 @@ function startShow(){
 for(let i=6;i<15;i++)new Image().src=art['hero'+i]
 // LAHAR V2 UI extension; keeps the stable V1.2 visual renderer and RPCs.
 let v2Actor=null,v2Channel=null,v2Timer=null,v2Working=false,v2Unread=0,v2TaskCount=0,v2Chat=null,v2Epoch=0,v2ThreadKey='',v2Older=[],v2Directory=[],v2StaffRows=[],v2AuditRows=[],v2InboxRows=[],v2TasksRows=[],v2AssignChoice=new Set(),v2HomeLoading=false,v2BadgeSeq=0
+let v22StatusTimer=null,v22StatusBusy=false,v22LastTyping=0,v22PhotoToken=0,v22DraftPhoto='',v22DraftBusy=false,v22Reply=null,v22ThreadRows=[],v22Photos=new Map(),v22PhotoPending=new Set(),v22HasMore=true,v22NoticeSeen=new Set(),v22TaskFilter='all',v22RouteSeq=0
+const v22Uuid=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x)
+const v22PhotoOk=x=>typeof x==='string'&&x.length<=125000&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(x)
 const v2BaseRender=render,v2BaseLogin=loginScreen,v2BaseLeave=leaveAccount,v2BaseAccount=account,v2BaseEditLog=editLog
 const v2RPC=async(op,data={})=>{const r=await client.rpc('lahar_v2',{op,data});if(r.error)throw Error(r.error.message);return r.data}
 const v2date=s=>new Date(s).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',dateStyle:'short',timeStyle:'short'})+' WIB'
@@ -1393,7 +1441,7 @@ async function v2EnterReady(){
  render()
  if(v2Actor){
   await v2Start()
-  if(new URLSearchParams(location.search).has('chat')){try{history.replaceState(null,'',appBase)}catch{};await v2OpenInbox()}
+  if(v22Route(location.href))await v22OpenRoute(location.href)
  }
 }
 enter=async function(){
@@ -1416,7 +1464,7 @@ signV12=async function(e){
  finally{busy=false;if(f.isConnected)f.querySelector('[type=submit]').disabled=false}
 }
 async function v2Stop(){
- ++v2Epoch;clearInterval(v2Timer);v2Timer=null
+ ++v2Epoch;++v22RouteSeq;clearInterval(v2Timer);v2Timer=null;clearInterval(v22StatusTimer);v22StatusTimer=null;v22StatusBusy=false;v22NoticeSeen.clear();v22ResetThread()
  if(v2Channel){try{await client.removeChannel(v2Channel)}catch{};v2Channel=null}
  v2Actor=null;v2Chat=null;v2Older=[];v2TasksRows=[];v2Directory=[];v2InboxRows=[];v2AuditRows=[];v2StaffRows=[];v2Unread=0;v2TaskCount=0;v2ThreadKey='';v2HomeLoading=false;v2Working=false
 }
@@ -1437,33 +1485,34 @@ async function v2Start(){
  if(epoch!==v2Epoch||!v2Actor)return
  try{v2Channel=client.channel('lahar-v2-'+v2Actor.id).on('postgres_changes',{event:'*',schema:'public',table:'lahar_v2_events',filter:'uid=eq.'+v2Actor.id},()=>{if(epoch===v2Epoch)void v2Refresh()}).subscribe()}catch{}
  v2Timer=setInterval(()=>{if(!document.hidden&&epoch===v2Epoch)void v2Refresh()},15000)
+ clearInterval(v22StatusTimer);v22StatusTimer=setInterval(()=>{if(epoch===v2Epoch&&!document.hidden)void v22PollStatus()},3000)
  await v2Refresh()
 }
-pop.addEventListener('close',()=>{if(!pop.open)v2Chat=null})
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&v2Actor)void v2Refresh()})
+pop.addEventListener('close',()=>{if(!pop.open){v22StopTyping();v2Chat=null;v22ResetThread()}})
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&v2Actor){void v2Refresh();void v22PollStatus()}else if(document.hidden)v22StopTyping()})
 function v2Badge(){
  for(const [id,n] of [['v2ChatBadge',v2Unread],['v2TaskBadge',v2TaskCount]]){const el=$(id);if(el){el.textContent=n>99?'99+':n;el.hidden=!n}}
 }
 function v2ApplyCounts(h,epoch,seq){
  if(epoch!==v2Epoch||seq!==v2BadgeSeq)return
- v2Unread=Number(h.unread||0);v2TaskCount=Number(h.tasks||0);v2Badge()
+ v2Unread=Number(h.unread||0);v2TaskCount=Number(h.tasks||0);v2Badge();v22Reminders(h.reminders)
 }
 async function v2RefreshBadges(){
  if(!v2Actor)return
  const epoch=v2Epoch,seq=++v2BadgeSeq
- try{v2ApplyCounts(await v2RPC('home'),epoch,seq)}catch{}
+ try{v2ApplyCounts(await v2RPC('home',{visible:!document.hidden}),epoch,seq)}catch{}
 }
 async function v2Refresh(){
  if(!v2Actor||v2HomeLoading)return
  const epoch=v2Epoch,seq=++v2BadgeSeq;v2HomeLoading=true
  try{
-  const h=await v2RPC('home');if(epoch!==v2Epoch)return
+  const h=await v2RPC('home',{visible:!document.hidden});if(epoch!==v2Epoch)return
   v2ApplyCounts(h,epoch,seq)
   if(v2Actor.role==='student'&&!busy&&!v2Working&&h.row_version!=null&&me().version!==h.row_version){
    const r=await rpc('list');if(epoch!==v2Epoch)return
    people=r.rows;idx=0;if(!pop.open)render()
   }
-  if(pop.open){
+  if(pop.open&&!document.hidden){
    if(v2Chat&&$('v2Thread'))await v2LoadThread(false)
    else if($('v2InboxList'))await v2FillInbox()
    else if($('v2TaskList'))await v2FillTasks()
@@ -1550,7 +1599,7 @@ function v21Avatar(p){
  return '<span class="v21Avatar">'+(photo?'<img alt="" src="'+photo+'">':esc(initials))+'</span>'
 }
 async function v2OpenInbox(){
- v2Chat=null;v2InboxRows=[]
+ v22StopTyping();v2Chat=null;v22ResetThread();v2InboxRows=[]
  modal('Chat LAHAR','<div class="v21Inbox"><div class="v2Privacy">'+icon('shield-check')+' Hanya peserta dan admin LAHAR yang dapat membaca percakapan.</div><div class="v21ChatActions">'+btn(icon('message-square-plus')+' Pesan baru','v2NewChat()','primary')+(v2Actor.role==='admin'?btn('Pantau semua chat','v2Audit()','soft'):'')+'</div><label class="v21Search">'+icon('search')+'<input type=search id=v21InboxSearch oninput="v21PaintInbox()" placeholder="Cari percakapan" aria-label="Cari percakapan"></label><div class="v21InboxHeading">Percakapan saya <small id=v21InboxCount></small></div><div id=v2InboxList class=v21List>Memuat…</div><small id=v2Error role=alert></small></div>')
  pop.classList.add('v2Dialog')
  try{await v2FillInbox()}catch(e){const el=$('v2InboxList');if(el)el.textContent='Gagal memuat percakapan. '+e.message}
@@ -1588,43 +1637,140 @@ function v2Audit(){v2Do(async()=>{
  modal('Pantau percakapan','<div class=stack><small>Pembukaan percakapan untuk pengawasan dicatat dalam audit. Admin tidak dapat menyamar sebagai peserta.</small>'+v2AuditRows.map((p,i)=>btn('<div class=grow><b>'+esc(p.name)+'</b><small>'+esc(v2date(p.time))+'</small></div>'+icon('chevron-right'),'v2AuditThread('+i+')','entry')).join('')+(v2AuditRows.length?'':'<p>Belum ada percakapan.</p>')+btn('Kembali','v2OpenInbox()','soft')+'</div>');pop.classList.add('v2Dialog')
 })}
 function v2AuditThread(i){const p=v2AuditRows[i];if(p)v2OpenThread(p.b,p.name,p.a)}
+function v22ResetThread(){
+ ++v22PhotoToken;v22DraftPhoto='';v22DraftBusy=false;v22Reply=null;v22ThreadRows=[];v22Photos.clear();v22PhotoPending.clear();v22LastTyping=0;v22HasMore=true
+}
+function v22StopTyping(){
+ const ctx=v2Chat;if(ctx&&!ctx.auditA&&v2Actor&&v22LastTyping){v22LastTyping=0;void v2RPC('typing',{peer:ctx.peer,active:false}).catch(()=>{})}
+}
+function v22Typing(){
+ const ctx=v2Chat,el=$('v2Message');if(!ctx||ctx.auditA||!pop.open||!el||document.hidden)return
+ if(!el.value.trim()){v22StopTyping();return}
+ if(Date.now()-v22LastTyping<3200)return
+ v22LastTyping=Date.now();void v2RPC('typing',{peer:ctx.peer,active:true}).catch(()=>{})
+}
+async function v22PollStatus(){
+ const ctx=v2Chat,el=$('v22PeerStatus');if(!ctx||ctx.auditA||!pop.open||!el||document.hidden||v22StatusBusy)return
+ v22StatusBusy=true
+ try{
+  const state=await v2RPC('chat_status',{peer:ctx.peer,visible:true})
+  if(v2Chat!==ctx||$('v22PeerStatus')!==el||!pop.open)return
+  el.className='v22PeerStatus '+(state.typing?'typing':state.online?'online':'offline')
+  el.textContent=state.typing?'Sedang mengetik…':state.online?'Aktif di LAHAR':'Tidak aktif di LAHAR'
+ }catch{if($('v22PeerStatus')===el)el.textContent='Status tidak tersedia'}
+ finally{v22StatusBusy=false}
+}
 function v2OpenThread(peer,name,auditA=null){
- v2Chat={peer,name,auditA};v2Older=[];v2ThreadKey=''
- modal(esc(name),'<div class="v2ChatLayout"><div class="bar">'+btn(icon('arrow-left')+' Kembali',auditA?'v2Audit()':'v2OpenInbox()','soft')+'<small>'+esc(auditA?'Mode pengawasan · baca saja':'Chat kerja privat')+'</small></div><div id=v2Thread class=v2Thread aria-live=polite>Memuat…</div>'+(auditA?'':'<div class=v2Quick>'+btn(icon('map-pin')+' Sedang di mana?','v2LocationAsk()','soft')+btn(icon('map-pinned')+' Bagikan lokasi','v2ShareLocation()','soft')+(v2Actor.role!=='student'?btn(icon('clipboard-plus')+' Beri tugas','v2AssignPeer()','soft'):'')+'</div><form class=v2Composer onsubmit="v2Send(event)"><textarea name=body id=v2Message required maxlength=3000 rows=2 placeholder="Tulis pesan…"></textarea><button aria-label="Kirim pesan" class=primary>'+icon('send')+'</button></form>')+'<small id=v2Error role=alert></small></div>')
- pop.classList.add('v2Dialog','v2ChatDialog')
+ v22StopTyping();v22ResetThread();v2Chat={peer,name,auditA};v2Older=[];v2ThreadKey=''
+ const top='<div class="v22ThreadTop">'+btn(icon('arrow-left')+' Kembali',auditA?'v2Audit()':'v2OpenInbox()','soft')+(auditA?'<small class=v22PeerStatus>Mode pengawasan · baca saja</small>':'<small id=v22PeerStatus class=v22PeerStatus>Memeriksa status…</small>')+'</div>'
+ const composer='<div id=v22DraftArea class=v22DraftArea hidden></div><div class=v2Quick>'+btn(icon('map-pin')+' Sedang di mana?','v2LocationAsk()','soft')+btn(icon('map-pinned')+' Bagikan lokasi','v2ShareLocation()','soft')+(v2Actor.role!=='student'?btn(icon('clipboard-plus')+' Beri tugas','v2AssignPeer()','soft'):'')+'</div><form class="v2Composer v22Composer" onsubmit="v2Send(event)"><input id=v22File type=file accept="image/*" hidden onchange="v22PickPhoto(this)"><button type=button class="soft v22Attach" aria-label="Lampirkan foto" title="Lampirkan foto" onclick="document.getElementById(\'v22File\').click()">'+icon('image-plus')+'</button><textarea name=body id=v2Message maxlength=3000 rows=2 oninput="v22Typing()" placeholder="Tulis pesan…"></textarea><button type=submit aria-label="Kirim pesan" class="primary v22Send">'+icon('send')+'</button></form>'
+ modal(esc(name),'<div class="v2ChatLayout v22ChatLayout">'+top+'<div id=v2Thread class="v2Thread v22Thread" aria-live=polite>Memuat…</div>'+(auditA?'':composer)+'<small id=v2Error role=alert></small></div>')
+ pop.classList.add('v2Dialog','v2ChatDialog','v22ChatDialog')
  void v2LoadThread(true).catch(e=>{if($('v2Error'))$('v2Error').textContent=e.message})
+ if(!auditA)void v22PollStatus()
+}
+function v22QuoteHTML(m){
+ if(!m.reply)return ''
+ const q=m.reply,target=v22Uuid(q.id)?' onclick="v22Jump(\''+q.id+'\')"':''
+ return '<button type=button class=v22Quote'+target+'><b>'+esc(q.name||'Pesan')+'</b><small>'+esc((q.has_image?'📷 ':'')+(q.body||'').slice(0,160))+'</small></button>'
+}
+function v22Jump(id){
+ const el=document.getElementById('v22-msg-'+id);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.remove('v22Highlight');void el.offsetWidth;el.classList.add('v22Highlight')}else toast('Pesan sebelumnya belum dimuat.')
+}
+function v22PhotoHTML(m){
+ if(!m.has_image||!v22Uuid(m.id))return ''
+ const value=v22Photos.get(m.id)
+ return '<div class=v22PhotoBox id="v22-photo-'+m.id+'">'+(v22PhotoOk(value)?'<img alt="Foto percakapan" loading=lazy src="'+value+'">':'<button type=button class="soft v22PhotoButton" onclick="v22LoadPhoto(\''+m.id+'\')">'+icon('image')+' Lihat foto</button>')+'</div>'
+}
+async function v22LoadPhoto(id){
+ const ctx=v2Chat,el=$('v22-photo-'+id);if(!ctx||!el||!v22Uuid(id)||v22PhotoPending.has(id))return
+ v22PhotoPending.add(id);const b=el.querySelector('button');if(b){b.disabled=true;b.textContent='Memuat foto…'}
+ try{
+  const r=await v2RPC('chat_photo',{id})
+  if(v2Chat!==ctx||!pop.open||!$('v22-photo-'+id))return
+  if(!v22PhotoOk(r.photo))throw Error('Format foto tidak tersedia.')
+  if(v22Photos.size>=12)v22Photos.delete(v22Photos.keys().next().value)
+  v22Photos.set(id,r.photo);const box=$('v22-photo-'+id)
+  box.innerHTML='<img alt="Foto percakapan" src="'+r.photo+'">'
+ }catch(e){if(v2Chat===ctx&&$('v22-photo-'+id)===el&&b){b.disabled=false;b.textContent='Coba muat foto lagi';toast(e.message)}}
+ finally{if(v2Chat===ctx)v22PhotoPending.delete(id)}
+}
+function v22RenderThread(all,ctx){
+ return (v22HasMore&&all.length>=100?btn('Pesan lebih lama','v2Earlier()','soft'):'')+all.map(m=>{
+  const mine=m.sender===v2Actor.id,task=v22Uuid(m.task_id),safeId=v22Uuid(m.id)?m.id:''
+  return '<div class="v22MessageLine '+(mine?'mine':'theirs')+'"'+(safeId?' id="v22-msg-'+safeId+'"':'')+'><div class="v2Bubble '+(mine?'mine':'theirs')+'">'+(ctx.auditA?'<b>'+esc(m.sender_name)+'</b>':'')+v22QuoteHTML(m)+v22PhotoHTML(m)+(m.body==='[Foto]'&&m.has_image?'':'<div class=v2MessageText>'+v2MessageBody(m.body||'')+'</div>')+(task?btn(icon('clipboard-list')+' Lihat tugas','v2TaskDetailId(\''+m.task_id+'\')','soft'):'')+'<small>'+esc(v21Time(m.created_at))+(mine?' · '+(m.read_at?'✓✓ Dibaca':'✓ Terkirim'):'')+'</small></div>'+(!ctx.auditA&&safeId?'<button type=button title="Balas pesan" aria-label="Balas pesan" class=v22ReplyButton onclick="v22ReplyTo(\''+safeId+'\')">'+icon('reply')+'</button>':'')+'</div>'
+ }).join('')+(all.length?'':'<div class=v2Empty>Mulai percakapan dengan '+esc(ctx.name)+'.</div>')
 }
 async function v2LoadThread(force){
- const ctx=v2Chat,el=$('v2Thread');if(!pop.open||!ctx||!el)return
+ const ctx=v2Chat,el=$('v2Thread');if(!pop.open||!ctx||!el||document.hidden)return
  const data={peer:ctx.peer,...(ctx.auditA?{audit_a:ctx.auditA}:{})}
  const rows=await v2RPC('thread',data)
  if(!pop.open||v2Chat!==ctx||$('v2Thread')!==el)return
  if(!ctx.auditA&&(force||v2Unread>0))await v2RefreshBadges()
  if(!pop.open||v2Chat!==ctx||$('v2Thread')!==el)return
+ if(!v2Older.length)v22HasMore=rows.length>=100
  const all=[...new Map([...v2Older,...rows].map(m=>[m.id,m])).values()].sort((a,b)=>a.created_at.localeCompare(b.created_at)||a.id.localeCompare(b.id))
  const key=JSON.stringify(all.map(m=>[m.id,m.read_at]))
+ v22ThreadRows=all
  if(!force&&key===v2ThreadKey)return
  v2ThreadKey=key
  const atBottom=el.scrollHeight-el.scrollTop-el.clientHeight<90
  const oldHeight=el.scrollHeight,oldTop=el.scrollTop
- el.innerHTML=(all.length>=100?btn('Pesan lebih lama','v2Earlier()','soft'):'')+all.map(m=>{
-  const mine=m.sender===v2Actor.id,task=m.task_id&&/^[\da-f-]{36}$/i.test(m.task_id)
-  return '<div class="v2Bubble '+(mine?'mine':'theirs')+'">'+(ctx.auditA?'<b>'+esc(m.sender_name)+'</b>':'')+'<div class=v2MessageText>'+v2MessageBody(m.body)+'</div>'+(task?btn(icon('clipboard-list')+' Lihat tugas','v2TaskDetailId(\''+m.task_id+'\')','soft'):'')+'<small>'+esc(v2date(m.created_at))+(mine?' · '+(m.read_at?'Dibaca':'Terkirim'):'')+'</small></div>'
- }).join('')+(all.length?'':'<div class=v2Empty>Mulai percakapan dengan '+esc(ctx.name)+'.</div>')
+ el.innerHTML=v22RenderThread(all,ctx)
  if(force||atBottom)el.scrollTop=el.scrollHeight;else el.scrollTop=oldTop+Math.max(0,el.scrollHeight-oldHeight)
  init()
 }
 function v2Earlier(){v2Do(async()=>{
- const ctx=v2Chat;if(!ctx)return
- const rows=await v2RPC('thread',{peer:ctx.peer,...(ctx.auditA?{audit_a:ctx.auditA}:{}),...(v2Older.length?{before:v2Older[0].created_at}:{})})
+ const ctx=v2Chat,first=v22ThreadRows[0];if(!ctx||!first||!v22HasMore)return
+ const past=await v2RPC('thread',{peer:ctx.peer,...(ctx.auditA?{audit_a:ctx.auditA}:{}),before:first.created_at,before_id:first.id})
  if(v2Chat!==ctx)return
- if(!v2Older.length){v2Older=rows;const past=await v2RPC('thread',{peer:ctx.peer,...(ctx.auditA?{audit_a:ctx.auditA}:{}),before:rows[0].created_at});v2Older=[...past,...rows]}
- else v2Older=[...rows,...v2Older]
- await v2LoadThread(false)
+ v2Older=[...past,...v22ThreadRows];v22HasMore=past.length>=100
+ v2ThreadKey='';await v2LoadThread(false)
 })}
+function v22ReplyTo(id){
+ const m=v22ThreadRows.find(x=>x.id===id);if(!m||!v2Chat||v2Chat.auditA)return
+ v22Reply={id:m.id,name:m.sender_name||v2Chat.name,body:(m.has_image?'📷 ':'')+(m.body||'')};v22PaintDraft();$('v2Message')?.focus()
+}
+function v22ClearReply(){v22Reply=null;v22PaintDraft()}
+function v22ClearPhoto(){++v22PhotoToken;v22DraftPhoto='';v22DraftBusy=false;const f=$('v22File');if(f)f.value='';v22PaintDraft()}
+function v22PaintDraft(){
+ const el=$('v22DraftArea');if(!el)return
+ el.hidden=!(v22Reply||v22DraftPhoto||v22DraftBusy)
+ el.innerHTML=(v22Reply?'<div class=v22DraftRow><div class=v22DraftCopy><b>Balas '+esc(v22Reply.name)+'</b><small>'+esc(v22Reply.body.slice(0,150))+'</small></div><button type=button class=soft aria-label="Hapus balasan" onclick="v22ClearReply()">'+icon('x')+'</button></div>':'')+(v22DraftBusy||v22DraftPhoto?'<div class=v22DraftRow>'+(v22DraftPhoto?'<img alt="Foto sebelum dikirim" src="'+v22DraftPhoto+'">':'<span class=v22PhotoWaiting>Memproses foto…</span>')+'<div class=v22DraftCopy><b>Foto</b><small>'+(v22DraftBusy?'Dikompresi di perangkat':'Siap dikirim')+'</small></div><button type=button class=soft aria-label="Hapus foto" onclick="v22ClearPhoto()">'+icon('x')+'</button></div>':'')
+ const b=pop.querySelector('.v22Send');if(b)b.disabled=v22DraftBusy
+ init()
+}
+async function v22Compress(file){
+ if(!file||file.size>12*1024*1024||!/^image\/(jpeg|png|webp|avif|heic|heif|gif|bmp)$/i.test(file.type))throw Error('Pilih foto JPG, PNG, WebP atau format foto HP yang didukung, maksimal 12 MB.')
+ const url=URL.createObjectURL(file)
+ try{
+  const img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error('Format foto tidak dapat dibuka. Coba JPG atau PNG.'));img.src=url})
+  if(!img.naturalWidth||!img.naturalHeight||img.naturalWidth*img.naturalHeight>60000000)throw Error('Resolusi foto terlalu besar.')
+  const canvas=document.createElement('canvas'),g=canvas.getContext('2d');if(!g)throw Error('Kompresi foto tidak tersedia.')
+  for(const edge of [1200,1000,800,640,480,360]){
+   const ratio=Math.min(1,edge/Math.max(img.naturalWidth,img.naturalHeight));canvas.width=Math.max(1,Math.round(img.naturalWidth*ratio));canvas.height=Math.max(1,Math.round(img.naturalHeight*ratio));g.fillStyle='#ffffff';g.fillRect(0,0,canvas.width,canvas.height);g.drawImage(img,0,0,canvas.width,canvas.height)
+   for(const quality of [.82,.66,.5,.38]){const photo=canvas.toDataURL('image/jpeg',quality);if(v22PhotoOk(photo))return photo}
+  }
+  throw Error('Foto masih terlalu besar. Gunakan foto yang lebih kecil.')
+ }finally{URL.revokeObjectURL(url)}
+}
+async function v22PickPhoto(input){
+ const ctx=v2Chat,file=input.files?.[0];if(!file||!ctx||ctx.auditA)return
+ input.value='';const token=++v22PhotoToken;v22DraftPhoto='';v22DraftBusy=true;v22PaintDraft()
+ try{const photo=await v22Compress(file);if(v2Chat===ctx&&token===v22PhotoToken&&pop.open)v22DraftPhoto=photo}
+ catch(e){if(v2Chat===ctx&&token===v22PhotoToken)toast(e.message)}
+ finally{if(v2Chat===ctx&&token===v22PhotoToken){v22DraftBusy=false;v22PaintDraft()}}
+}
 function v2Send(e){
- e.preventDefault();const f=e.target,ctx=v2Chat,body=f.elements.body.value.trim();if(!ctx||ctx.auditA||!body)return
- v2Do(async()=>{const b=f.querySelector('button');b.disabled=true;try{await v2Edge('send',{data:{peer:ctx.peer,body}});if(f.isConnected)f.elements.body.value='';await v2LoadThread(true)}finally{b.disabled=false}})
+ e.preventDefault();const f=e.target,ctx=v2Chat,body=f.elements.body.value.trim(),photo=v22DraftPhoto,reply_id=v22Reply?.id
+ if(!ctx||ctx.auditA||v22DraftBusy||(!body&&!photo))return
+ v2Do(async()=>{
+  const b=f.querySelector('.v22Send');b.disabled=true
+  try{
+   await v2Edge('send',{data:{peer:ctx.peer,body,...(photo?{photo}:{}),...(reply_id?{reply_id}:{})}})
+   if(v2Chat===ctx&&f.isConnected){f.elements.body.value='';v22LastTyping=0;v22ClearPhoto();v22ClearReply();await v2LoadThread(true)}
+  }finally{if(b.isConnected)b.disabled=v22DraftBusy}
+ })
 }
 function v2LocationAsk(){const el=$('v2Message');if(el){el.value='Sedang di mana? Mohon kabari jika sempat.';el.focus()}}
 function v2ShareLocation(){
@@ -1645,6 +1791,7 @@ function v2MessageBody(body){
 function v2AssignPeer(){const peer=v2Chat?.peer;v2Assign(peer)}
 function v2Assign(peer=null){
  if(v2Actor.role==='student')return
+ v22StopTyping();v2Chat=null;v22ResetThread()
  v2Do(async()=>{
   v2Directory=(await v2RPC('directory')).filter(x=>x.role==='student')
   v2AssignChoice=new Set(peer&&v2Directory.some(x=>x.id===peer)?[peer]:[])
@@ -1664,23 +1811,56 @@ function v2SubmitAssign(e){
  v2Do(async()=>{await v2Edge('assign',{data:{title:data.title,detail:data.detail,scheduled_at:data.scheduled_at+':00+07:00',recipients:[...v2AssignChoice]}});toast('Tugas terjadwal berhasil dikirim');setTimeout(v2Tasks,0)})
 }
 function v2TaskStatus(q){return q.state==='canceled'?'Dibatalkan (status magang berubah)':q.state==='done'?'Selesai':q.state==='started'?'Sedang dikerjakan (otomatis)':'Terjadwal'}
+function v22Reminders(rows){
+ if(!Array.isArray(rows)||document.hidden||!v2Actor||v2Actor.role!=='student')return
+ const unseen=rows.filter(p=>v22Uuid(p.id)&&!v22NoticeSeen.has(p.id+':'+p.notice))
+ for(const p of unseen)v22NoticeSeen.add(p.id+':'+p.notice)
+ if(unseen.length&&!(pop.open&&$('v2TaskList')))toast(unseen.length>1?'Ada '+unseen.length+' pengingat tugas. Buka menu Tugas.':(unseen[0].notice==='soon'?'Mulai dalam 15 menit: ':'Tugas terjadwal dimulai: ')+unseen[0].title)
+}
+function v22TaskCountdown(q){
+ if(q.state!=='planned')return ''
+ const mins=Math.ceil((Date.parse(q.scheduled_at)-Date.now())/60000)
+ if(mins<=0)return 'Menunggu pencatatan otomatis'
+ if(mins<=15)return 'Mulai '+mins+' menit lagi'
+ if(mins<60)return 'Mulai '+mins+' menit lagi'
+ return ''
+}
 function v2Tasks(){
- v2Chat=null
- modal('Penugasan','<div class=stack>'+(v2Actor.role!=='student'?btn(icon('clipboard-plus')+' Beri tugas','v2Assign()','primary'):'')+'<div id=v2TaskList class=stack>Memuat…</div><small id=v2Error role=alert></small></div>')
+ v22StopTyping();v2Chat=null;v22ResetThread();v22TaskFilter='all'
+ const desc=v2Actor.role==='admin'?'Seluruh penugasan':v2Actor.role==='staff'?'Tugas yang saya berikan':'Penugasan saya'
+ modal('Penugasan','<div class="stack v22TaskBoard"><div class=v22BoardHeader><b>'+desc+'</b>'+(v2Actor.role!=='student'?btn(icon('clipboard-plus')+' Beri tugas','v2Assign()','primary'):'')+'</div><div id=v22TaskSummary class=v22TaskSummary></div><div id=v22TaskFilters class=v22TaskFilters></div><label class=v21Search>'+icon('search')+'<input id=v22TaskSearch type=search placeholder="Cari tugas atau nama" oninput="v22PaintTasks()" aria-label="Cari tugas"></label><div id=v2TaskList class=v22TaskList>Memuat…</div><small id=v2Error role=alert></small></div>')
+ pop.classList.add('v2Dialog','v22TaskDialog')
  void v2FillTasks().catch(e=>{if($('v2Error'))$('v2Error').textContent=e.message})
 }
 async function v2FillTasks(){
  const el=$('v2TaskList'),epoch=v2Epoch;if(!pop.open||!el)return
- const r=await v2RPC('tasks');if(epoch!==v2Epoch||!pop.open||$('v2TaskList')!==el)return
- v2TasksRows=r
- if(v2TaskCount>0||r.some(p=>p.unread))await v2RefreshBadges()
+ const rows=await v2RPC('tasks');if(epoch!==v2Epoch||!pop.open||$('v2TaskList')!==el)return
+ v2TasksRows=rows
+ if(v2TaskCount>0||rows.some(p=>p.unread))await v2RefreshBadges()
  if(epoch!==v2Epoch||!pop.open||$('v2TaskList')!==el)return
- el.innerHTML=r.map((p,i)=>btn('<span class="v2Initial '+(p.state==='done'?'v2Done':'')+'">'+icon(p.state==='done'?'check':'clipboard-list')+'</span><div class=grow><b>'+esc(p.title)+'</b><small>'+esc(v2date(p.scheduled_at))+' · '+esc(v2Actor.role==='student'?p.issuer:p.recipient_name)+'</small><small>'+esc(v2TaskStatus(p))+'</small></div>'+icon('chevron-right'),'v2TaskDetail('+i+')','entry v2Person')).join('')||'<p class=dim>Belum ada penugasan.</p>';init()
+ v22PaintTasks()
+}
+function v22FilterTasks(state){if(['all','planned','started','done','canceled'].includes(state)){v22TaskFilter=state;v22PaintTasks()}}
+function v22PaintTasks(){
+ const el=$('v2TaskList');if(!el)return
+ const counts={all:v2TasksRows.length,planned:0,started:0,done:0,canceled:0}
+ for(const q of v2TasksRows)if(q.state in counts)counts[q.state]++
+ const total=counts.planned+counts.started+counts.done,percent=total?Math.round(counts.done/total*100):0
+ $('v22TaskSummary').innerHTML='<div class=v22ProgressTop><strong>'+counts.done+' <small>/ '+total+' selesai</small></strong><b>'+percent+'%</b></div><div class=v22ProgressTrack role=progressbar aria-valuenow="'+percent+'" aria-valuemin=0 aria-valuemax=100><i style="width:'+percent+'%"></i></div><small>'+counts.planned+' terjadwal · '+counts.started+' berjalan · '+counts.canceled+' batal</small>'
+ $('v22TaskFilters').innerHTML=[['all','Semua'],['planned','Jadwal'],['started','Berjalan'],['done','Selesai'],['canceled','Batal']].map(([key,label])=>'<button type=button class="v22Filter '+(v22TaskFilter===key?'selected':'')+'" aria-pressed="'+(v22TaskFilter===key)+'" onclick="v22FilterTasks(\''+key+'\')">'+label+' <b>'+counts[key]+'</b></button>').join('')
+ const query=($('v22TaskSearch')?.value||'').trim().toLowerCase(),rank={started:0,planned:1,done:2,canceled:3}
+ const rows=v2TasksRows.map((p,i)=>({p,i})).filter(({p})=>(v22TaskFilter==='all'||v22TaskFilter===p.state)&&(!query||[p.title,p.issuer,p.recipient_name,p.detail].join(' ').toLowerCase().includes(query))).sort((a,b)=>(rank[a.p.state]??9)-(rank[b.p.state]??9)||(a.p.state==='planned'?Date.parse(a.p.scheduled_at)-Date.parse(b.p.scheduled_at):Date.parse(b.p.scheduled_at)-Date.parse(a.p.scheduled_at)))
+ const artIcon=state=>icon(state==='done'?'check-circle-2':state==='started'?'hourglass':state==='canceled'?'x-circle':'calendar-clock')
+ el.innerHTML=rows.map(({p,i})=>{
+  const imminent=v22TaskCountdown(p),person=v2Actor.role==='student'?p.issuer:p.recipient_name
+  return '<button type=button class="v22TaskRow state-'+p.state+'" onclick="v2TaskDetail('+i+')"><span class=v22TaskPin>'+artIcon(p.state)+'</span><span class=v22TaskBody><b>'+esc(p.title)+'</b><small>'+esc(person||'')+' · '+esc(v2date(p.scheduled_at))+'</small><span class=v22TaskStatus>'+esc(v2TaskStatus(p))+'</span>'+(imminent?'<small class=v22Imminent>'+esc(imminent)+'</small>':'')+'</span>'+icon('chevron-right')+'</button>'
+ }).join('')||'<div class=v21NoChat>'+icon('clipboard-list')+'<b>Tidak ada tugas pada daftar ini.</b></div>'
+ init()
 }
 function v2TaskDetail(i){const p=v2TasksRows[i];if(p)v2TaskDetailId(p.id)}
-function v2TaskDetailId(id){v2Do(async()=>{
+function v2TaskDetailId(id){return v2Do(async()=>{
  const rows=await v2RPC('tasks',{id}),p=rows[0];if(!p)throw Error('Tugas tidak tersedia.');await v2RefreshBadges()
- v2Chat=null;const can=v2Actor.role==='student'&&p.recipient===v2Actor.id&&p.state==='started'
+ v22StopTyping();v2Chat=null;v22ResetThread();const can=v2Actor.role==='student'&&p.recipient===v2Actor.id&&p.state==='started'
  modal('Detail penugasan','<div class=stack><div class="panel stack"><h3>'+esc(p.title)+'</h3><p class=v2MessageText>'+esc(p.detail||'Tidak ada instruksi tambahan.')+'</p><small>Pemberi tugas: '+esc(p.issuer)+'</small><small>Mahasiswa: '+esc(p.recipient_name)+'</small><small>Jadwal: '+esc(v2date(p.scheduled_at))+'</small><b>'+esc(v2TaskStatus(p))+'</b>'+(p.started_at?'<small>Dicatat server: '+esc(v2date(p.started_at))+'</small>':'')+(p.finished_at?'<small>Selesai: '+esc(v2date(p.finished_at))+'</small><p class=v2MessageText>'+esc(p.result)+'</p>':'')+'</div>'+(can?'<form class=stack onsubmit="v2Complete(event,\''+p.id+'\')"><label>Hasil pekerjaan<textarea name=result rows=4 required maxlength=3000></textarea></label>'+field('Kendala','problem','','text','maxlength=1000')+field('Saran','advice','','text','maxlength=1000')+'<small id=v2Error role=alert></small><button class=primary>Simpan hasil dan selesaikan tugas</button></form>':'')+btn('Kembali ke penugasan','v2Tasks()','soft')+'</div>')
 })}
 function v2Complete(e,id){
@@ -1695,7 +1875,7 @@ editLog=function(i){
 async function v2PushPanel(){
  const supported='Notification' in window&&'serviceWorker'in navigator&&'PushManager'in window
  const enabled=storageGet('lahar-v2-push-owner')===v2Actor?.id
- modal('Notifikasi HP','<div class=stack><div class="v2Privacy">'+icon('bell')+' Aktifkan hanya di perangkat pribadi. Notifikasi menampilkan pemberitahuan umum, bukan isi chat. Tetap aktif setelah absen pulang, tetapi bisa dinonaktifkan sewaktu-waktu.</div>'+(supported?'<p>Status izin browser: '+esc(Notification.permission)+'</p>'+(enabled?btn('Nonaktifkan notifikasi','v2DisablePush(true)','soft'):btn('Aktifkan notifikasi','v2EnablePush()','primary')):'<p>Browser/perangkat belum mendukung Web Push. Pada iPhone, tambahkan LAHAR ke Layar Utama dan buka dari ikon tersebut.</p>')+'<small>Chat tetap tersedia ketika aplikasi dibuka, meski notifikasi ditolak atau tidak didukung.</small><small id=v2Error role=alert></small></div>')
+ modal('Notifikasi HP','<div class=stack><div class="v2Privacy">'+icon('bell')+' Aktifkan hanya di perangkat pribadi. Notifikasi menampilkan pemberitahuan umum, bukan isi chat. Tetap aktif setelah absen pulang, tetapi bisa dinonaktifkan sewaktu-waktu.</div>'+(supported?'<p>Status izin browser: '+esc(Notification.permission)+'</p>'+(enabled?btn('Nonaktifkan notifikasi','v2DisablePush(true)','soft'):btn('Aktifkan notifikasi','v2EnablePush()','primary')):'<p>Browser/perangkat belum mendukung Web Push. Pada iPhone, tambahkan LAHAR ke Layar Utama dan buka dari ikon tersebut.</p>')+'<small>Notifikasi membuka chat atau detail tugas yang terkait. Pengingat 15 menit sebelum tugas dan saat mulai dapat dikirim ketika Cron aktif. Chat tetap tersedia jika izin notifikasi ditolak.</small><small id=v2Error role=alert></small></div>')
 }
 function v2B64(s){return Uint8Array.from(atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))}
 async function v2EnablePush(){
@@ -1723,7 +1903,34 @@ async function v2DisablePush(show=true){
  if(show){toast('Notifikasi dinonaktifkan');await v2PushPanel()}
 }
 
-if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.type==='lahar-open-chat'){if(v2Actor)void v2OpenInbox();else try{history.replaceState(null,'',appBase+'?chat=1')}catch{}}})
+function v22Route(value){
+ try{
+  const u=new URL(value,appBase);if(u.origin!==new URL(appBase).origin||u.pathname!==new URL(appBase).pathname)return null
+  const task=u.searchParams.get('task'),chat=u.searchParams.get('chat')
+  if(v22Uuid(task))return {kind:'task',id:task,query:'?task='+task}
+  if(v22Uuid(chat))return {kind:'chat',id:chat,query:'?chat='+chat}
+  if(u.searchParams.has('tasks'))return {kind:'tasks',query:'?tasks=1'}
+  if(u.searchParams.has('chat'))return {kind:'inbox',query:'?chat=1'}
+ }catch{}
+ return null
+}
+async function v22OpenRoute(value){
+ const route=v22Route(value);if(!route)return
+ if(!v2Actor){try{history.replaceState(null,'',appBase+route.query)}catch{};return}
+ const seq=++v22RouteSeq,epoch=v2Epoch
+ // If an operation is being saved, wait briefly rather than interrupt it.
+ for(let i=0;v2Working&&i<40;i++)await new Promise(r=>setTimeout(r,200))
+ if(!v2Actor||epoch!==v2Epoch||seq!==v22RouteSeq)return
+ if(v2Working){try{history.replaceState(null,'',appBase+route.query)}catch{};toast('Selesaikan penyimpanan, lalu buka notifikasi kembali.');return}
+ try{history.replaceState(null,'',appBase)}catch{}
+ if(route.kind==='task'){await v2TaskDetailId(route.id);return}
+ if(route.kind==='tasks'){v2Tasks();return}
+ await v2OpenInbox()
+ if(epoch!==v2Epoch||seq!==v22RouteSeq||!pop.open)return
+ const p=route.id&&v2InboxRows.find(x=>x.peer===route.id)
+ if(p)v2OpenThread(p.peer,p.name)
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.type==='lahar-open-chat')void v22OpenRoute(e.data.route||'/LAHAR/?chat=1')})
 
 boot()
 
